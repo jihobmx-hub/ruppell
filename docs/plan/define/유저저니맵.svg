@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 752" width="1280" height="752" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" role="img" aria-labelledby="t">
+<title id="t">오동훈 고객 여정 맵 (가상 조사 기반 초안)</title>
+<rect width="1280" height="752" fill="#FAFAF7"/>
+<text x="20" y="34" font-size="20" fill="#2F4858" font-weight="bold">고객 여정 맵: 오동훈 (40세, 골프 6년, 유형 A “고칠 점을 찾는 동호인”)</text>
+<text x="20" y="58" font-size="14" fill="#5C5C5C">목표: 봄 시즌 전에 “내 경우”에 맞는 고칠 점을 확실히 잡아 1년째 제자리인 점수를 깸</text>
+<text x="20" y="80" fill="#C8553D" font-weight="bold">[주의] 가상 조사·가상 페르소나 기반 초안. 행복감 점수는 실제 측정이 아님. 실제 인터뷰 전에는 가설임</text>
+<rect x="20" y="96" width="1240" height="542" fill="#FFFFFF" stroke="#D9D6CC"/>
+<rect x="20" y="96" width="120" height="542" fill="#EFEDE6"/>
+<rect x="140" y="96" width="1120" height="46" fill="#2F4858"/>
+<rect x="621" y="142" width="158" height="495" fill="#F3EEFA"/>
+<rect x="1101" y="142" width="158" height="495" fill="#F3EEFA"/>
+<line x1="20" y1="96" x2="1260" y2="96" stroke="#D9D6CC"/>
+<text x="30" y="124" fill="#2B2B2B" font-weight="bold">고객경험 단계</text>
+<line x1="20" y1="142" x2="1260" y2="142" stroke="#D9D6CC"/>
+<text x="30" y="182" fill="#2B2B2B" font-weight="bold">행동</text>
+<line x1="20" y1="212" x2="1260" y2="212" stroke="#D9D6CC"/>
+<text x="30" y="244" fill="#2B2B2B" font-weight="bold">터치포인트</text>
+<line x1="20" y1="266" x2="1260" y2="266" stroke="#D9D6CC"/>
+<text x="30" y="366" fill="#2B2B2B" font-weight="bold">행복감 (1 ~ 5)</text>
+<line x1="20" y1="456" x2="1260" y2="456" stroke="#D9D6CC"/>
+<text x="30" y="502" fill="#2B2B2B" font-weight="bold">생각·느낌</text>
+<line x1="20" y1="538" x2="1260" y2="538" stroke="#D9D6CC"/>
+<text x="30" y="593" fill="#2B2B2B" font-weight="bold">기회 영역</text>
+<line x1="300" y1="96" x2="300" y2="638" stroke="#D9D6CC"/>
+<line x1="460" y1="96" x2="460" y2="638" stroke="#D9D6CC"/>
+<line x1="620" y1="96" x2="620" y2="638" stroke="#D9D6CC"/>
+<line x1="780" y1="96" x2="780" y2="638" stroke="#D9D6CC"/>
+<line x1="940" y1="96" x2="940" y2="638" stroke="#D9D6CC"/>
+<line x1="1100" y1="96" x2="1100" y2="638" stroke="#D9D6CC"/>
+<line x1="140" y1="96" x2="140" y2="638" stroke="#D9D6CC"/>
+<text x="220" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">1단계</text>
+<text x="220" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">막힘 느끼기</text>
+<text x="148" y="162" fill="#2B2B2B">1년째 80타 후반,</text>
+<text x="148" y="180" fill="#2B2B2B">드라이버가 왼쪽으로</text>
+<text x="148" y="198" fill="#2B2B2B">감기는 실수 반복</text>
+<text x="148" y="234" fill="#5C5C5C">필드 동반자(거래처)</text>
+<text x="148" y="252" fill="#5C5C5C">골프 점수 기록 앱</text>
+<text x="148" y="476" fill="#2B2B2B">“연습은 제일 많이</text>
+<text x="148" y="494" fill="#2B2B2B">하는데 왜?”</text>
+<text x="148" y="526" fill="#C8553D" font-weight="bold">짜증·창피함</text>
+<text x="148" y="558" fill="#2B2B2B">막힘을 말로 설명할</text>
+<text x="148" y="576" fill="#2B2B2B">단서 주기</text>
+<text x="148" y="602" fill="#D9A21B">중요도 ★★☆☆☆</text>
+<rect x="148" y="612" width="52" height="20" rx="10" fill="#FBEBDD" stroke="#B4570C"/>
+<text x="155" y="626" font-size="12" fill="#B4570C" font-weight="bold">MVP 밖</text>
+<text x="380" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">2단계</text>
+<text x="380" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">원인 찾아보기</text>
+<text x="308" y="162" fill="#2B2B2B">유튜브 원인 영상</text>
+<text x="308" y="180" fill="#2B2B2B">10개 넘게 보고 저장</text>
+<text x="308" y="198" fill="#2B2B2B">밴드 고수에게 질문</text>
+<text x="308" y="234" fill="#5C5C5C">유튜브 강좌 3 ~ 4곳</text>
+<text x="308" y="252" fill="#5C5C5C">동호회 밴드</text>
+<text x="308" y="476" fill="#2B2B2B">“다 맞는 말인데</text>
+<text x="308" y="494" fill="#2B2B2B">나한테 맞는지 몰라”</text>
+<text x="308" y="526" fill="#D9A21B" font-weight="bold">기대·헷갈림</text>
+<text x="308" y="558" fill="#2B2B2B">믿을 만한 코치의</text>
+<text x="308" y="576" fill="#2B2B2B">기술 영상 한 곳에</text>
+<text x="308" y="602" fill="#D9A21B">중요도 ★★★☆☆</text>
+<rect x="308" y="612" width="99" height="20" rx="10" fill="#E6F0F9" stroke="#2E6FA7"/>
+<text x="315" y="626" font-size="12" fill="#2E6FA7" font-weight="bold">MVP: 기술 영상</text>
+<text x="540" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">3단계</text>
+<text x="540" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">내 동작 살펴보기</text>
+<text x="468" y="162" fill="#2B2B2B">삼각대로 정면·측면</text>
+<text x="468" y="180" fill="#2B2B2B">촬영 후 프로 영상과</text>
+<text x="468" y="198" fill="#2B2B2B">나란히 놓고 비교</text>
+<text x="468" y="234" fill="#5C5C5C">휴대폰 카메라·삼각대</text>
+<text x="468" y="252" fill="#5C5C5C">스크린골프 앱</text>
+<text x="468" y="476" fill="#2B2B2B">“찍는 건 선수인데</text>
+<text x="468" y="494" fill="#2B2B2B">보는 눈이 없어”</text>
+<text x="468" y="526" fill="#C8553D" font-weight="bold">신기함·막막함</text>
+<text x="468" y="558" fill="#2B2B2B">내 영상에서 봐야 할</text>
+<text x="468" y="576" fill="#2B2B2B">곳 짚어 주기</text>
+<text x="468" y="602" fill="#D9A21B">중요도 ★★★★☆</text>
+<rect x="468" y="612" width="110" height="20" rx="10" fill="#E6F0F9" stroke="#2E6FA7"/>
+<text x="475" y="626" font-size="12" fill="#2E6FA7" font-weight="bold">MVP: 1:1 피드백</text>
+<text x="700" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">4단계</text>
+<text x="700" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">고칠 점 고르기</text>
+<text x="628" y="162" fill="#2B2B2B">“오른 손목”으로</text>
+<text x="628" y="180" fill="#2B2B2B">스스로 정함. 예전</text>
+<text x="628" y="198" fill="#2B2B2B">프로에 카톡 1회</text>
+<text x="628" y="234" fill="#5C5C5C">예전 레슨 프로</text>
+<text x="628" y="252" fill="#5C5C5C">(카카오톡)</text>
+<text x="628" y="476" fill="#2B2B2B">“돈 안 내고 묻는 건</text>
+<text x="628" y="494" fill="#2B2B2B">두 번까지가 염치”</text>
+<text x="628" y="526" fill="#C8553D" font-weight="bold">불안·미안함</text>
+<text x="628" y="558" fill="#2B2B2B">고칠 점 1 ~ 2개로</text>
+<text x="628" y="576" fill="#2B2B2B">콕 집어 주기</text>
+<text x="628" y="602" fill="#D9A21B">중요도 ★★★★★</text>
+<rect x="628" y="612" width="64" height="20" rx="10" fill="#E6F0F9" stroke="#2E6FA7"/>
+<text x="635" y="626" font-size="12" fill="#2E6FA7" font-weight="bold">MVP 핵심</text>
+<text x="860" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">5단계</text>
+<text x="860" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">혼자 고쳐 연습하기</text>
+<text x="788" y="162" fill="#2B2B2B">공 150개 중 100개</text>
+<text x="788" y="180" fill="#2B2B2B">손목만 반 스윙,</text>
+<text x="788" y="198" fill="#2B2B2B">메모장에 할 일 3줄</text>
+<text x="788" y="234" fill="#5C5C5C">실내 연습장</text>
+<text x="788" y="252" fill="#5C5C5C">휴대폰 메모장</text>
+<text x="788" y="476" fill="#2B2B2B">“틀린 걸 열심히</text>
+<text x="788" y="494" fill="#2B2B2B">할까 봐 무서워”</text>
+<text x="788" y="526" fill="#D9A21B" font-weight="bold">후련함·두려움</text>
+<text x="788" y="558" fill="#2B2B2B">다치지 않게 연습,</text>
+<text x="788" y="576" fill="#2B2B2B">아프면 병원 안내</text>
+<text x="788" y="602" fill="#D9A21B">중요도 ★★★☆☆</text>
+<rect x="788" y="612" width="52" height="20" rx="10" fill="#FBEBDD" stroke="#B4570C"/>
+<text x="795" y="626" font-size="12" fill="#B4570C" font-weight="bold">MVP 밖</text>
+<text x="1020" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">6단계</text>
+<text x="1020" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">고쳐졌는지 확인하기</text>
+<text x="948" y="162" fill="#2B2B2B">2주 뒤 같은 각도로</text>
+<text x="948" y="180" fill="#2B2B2B">다시 찍어 비교,</text>
+<text x="948" y="198" fill="#2B2B2B">필드 OB 횟수 기록</text>
+<text x="948" y="234" fill="#5C5C5C">필드·스크린골프</text>
+<text x="948" y="252" fill="#5C5C5C">점수 기록 앱</text>
+<text x="948" y="476" fill="#2B2B2B">“연습장 스윙과 필드</text>
+<text x="948" y="494" fill="#2B2B2B">스윙이 딴 사람”</text>
+<text x="948" y="526" fill="#C8553D" font-weight="bold">뿌듯함·의심</text>
+<text x="948" y="558" fill="#2B2B2B">같은 코치가 전후</text>
+<text x="948" y="576" fill="#2B2B2B">영상 이어서 비교</text>
+<text x="948" y="602" fill="#D9A21B">중요도 ★★★★★</text>
+<rect x="948" y="612" width="83" height="20" rx="10" fill="#E6F0F9" stroke="#2E6FA7"/>
+<text x="955" y="626" font-size="12" fill="#2E6FA7" font-weight="bold">MVP: 월 2회</text>
+<text x="1180" y="115" font-size="12" fill="#CFE0EA" text-anchor="middle">7단계</text>
+<text x="1180" y="133" font-size="14" fill="#FFFFFF" font-weight="bold" text-anchor="middle">다음 방법 정하기</text>
+<text x="1108" y="162" fill="#2B2B2B">봄 전 레슨 고민,</text>
+<text x="1108" y="180" fill="#2B2B2B">고수에게 프로</text>
+<text x="1108" y="198" fill="#2B2B2B">추천받아 둠</text>
+<text x="1108" y="234" fill="#5C5C5C">아내 (돈 상의)</text>
+<text x="1108" y="252" fill="#5C5C5C">동호회 밴드</text>
+<text x="1108" y="476" fill="#2B2B2B">“레슨 받은 그달은</text>
+<text x="1108" y="494" fill="#2B2B2B">좋은데 그다음 달이”</text>
+<text x="1108" y="526" fill="#C8553D" font-weight="bold">망설임·눈치</text>
+<text x="1108" y="558" fill="#2B2B2B">미안함 없이 정해진</text>
+<text x="1108" y="576" fill="#2B2B2B">횟수만큼 묻는 값</text>
+<text x="1108" y="602" fill="#D9A21B">중요도 ★★★★☆</text>
+<rect x="1108" y="612" width="99" height="20" rx="10" fill="#E6F0F9" stroke="#2E6FA7"/>
+<text x="1115" y="626" font-size="12" fill="#2E6FA7" font-weight="bold">MVP: 구독 가격</text>
+<line x1="144" y1="422" x2="1256" y2="422" stroke="#ECEAE3" stroke-dasharray="3 4"/>
+<text x="132" y="426" font-size="12" fill="#5C5C5C" text-anchor="end">1</text>
+<line x1="144" y1="393" x2="1256" y2="393" stroke="#ECEAE3" stroke-dasharray="3 4"/>
+<text x="132" y="397" font-size="12" fill="#5C5C5C" text-anchor="end">2</text>
+<line x1="144" y1="364" x2="1256" y2="364" stroke="#ECEAE3" stroke-dasharray="3 4"/>
+<text x="132" y="368" font-size="12" fill="#5C5C5C" text-anchor="end">3</text>
+<line x1="144" y1="335" x2="1256" y2="335" stroke="#ECEAE3" stroke-dasharray="3 4"/>
+<text x="132" y="339" font-size="12" fill="#5C5C5C" text-anchor="end">4</text>
+<line x1="144" y1="306" x2="1256" y2="306" stroke="#ECEAE3" stroke-dasharray="3 4"/>
+<text x="132" y="310" font-size="12" fill="#5C5C5C" text-anchor="end">5</text>
+<polyline fill="none" stroke="#7A7A7A" stroke-width="2.5" points="220,393 380,364 540,393 700,422 860,364 1020,393 1180,393"/>
+<circle cx="220" cy="393" r="9" fill="#C8553D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="220" y="377" fill="#2B2B2B" font-weight="bold" text-anchor="middle">2점</text>
+<circle cx="380" cy="364" r="9" fill="#D9A21B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="380" y="348" fill="#2B2B2B" font-weight="bold" text-anchor="middle">3점</text>
+<circle cx="540" cy="393" r="9" fill="#C8553D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="540" y="377" fill="#2B2B2B" font-weight="bold" text-anchor="middle">2점</text>
+<circle cx="700" cy="422" r="9" fill="#C8553D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="700" y="406" fill="#2B2B2B" font-weight="bold" text-anchor="middle">1점</text>
+<circle cx="860" cy="364" r="9" fill="#D9A21B" stroke="#FFFFFF" stroke-width="2"/>
+<text x="860" y="348" fill="#2B2B2B" font-weight="bold" text-anchor="middle">3점</text>
+<circle cx="1020" cy="393" r="9" fill="#C8553D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1020" y="377" fill="#2B2B2B" font-weight="bold" text-anchor="middle">2점</text>
+<circle cx="1180" cy="393" r="9" fill="#C8553D" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1180" y="377" fill="#2B2B2B" font-weight="bold" text-anchor="middle">2점</text>
+<text x="700" y="450" fill="#C8553D" font-weight="bold" text-anchor="middle">가장 낮음</text>
+<rect x="652" y="274" width="96" height="22" rx="11" fill="#6A3FA0"/>
+<text x="700" y="289" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">진실의 순간 ①</text>
+<rect x="1132" y="274" width="96" height="22" rx="11" fill="#6A3FA0"/>
+<text x="1180" y="289" font-size="12" fill="#FFFFFF" font-weight="bold" text-anchor="middle">진실의 순간 ②</text>
+<text x="20" y="666" fill="#5C5C5C">행복감: 5점 만점 별점 (1 = 그만두고 싶을 만큼 불편, 3 = 보통, 5 = 기대 이상). 점은 빨강 1 ~ 2점, 노랑 3점</text>
+<text x="20" y="688" fill="#5C5C5C">진실의 순간: 고객이 중요한 결정을 내리는 순간 (① 무엇을 고칠지 정함, ② 돈을 쓸지·그만둘지 정함). 보라색 칸으로 표시</text>
+<text x="20" y="710" fill="#5C5C5C">기회 영역 꼬리표: 파랑 = 우리 첫 상품(영상 코칭 구독)으로 풀 수 있음, 주황 = 첫 상품 밖 기회. 중요도 = 사업에 주는 중요도(5점 만점)</text>
+<text x="20" y="732" fill="#5C5C5C">출처: 고객경험인터뷰결과.md 대상자 1 중심, 고객경험인터뷰결과취합.md, 관찰결과.md, 체험결과.md, 페르소나.md (모두 가상 자료)</text>
+</svg>
