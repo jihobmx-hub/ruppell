@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t">
+<title id="t">반대 페르소나 윤미숙(가상 인물): 테니스 라켓을 든 52세 동호인 반신 일러스트</title>
+<defs><clipPath id="c"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+<circle cx="100" cy="100" r="96" fill="#E4F2DF"/>
+<g clip-path="url(#c)">
+<path d="M34 200 C38 158 62 142 100 142 C138 142 162 158 166 200 Z" fill="#D9534F"/>
+<path d="M88 142 Q100 156 112 142" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+<rect x="90" y="122" width="20" height="22" rx="6" fill="#EBC09C"/>
+<path d="M64 100 C58 60 80 50 100 50 C122 50 142 60 136 100 C138 120 132 132 126 132 L74 132 C68 132 62 120 64 100 Z" fill="#4A3426"/>
+<ellipse cx="100" cy="98" rx="30" ry="34" fill="#F3CDAE"/>
+<path d="M70 86 C76 64 124 62 130 86 C120 76 108 72 96 74 C86 76 76 80 70 86 Z" fill="#4A3426"/>
+<rect x="68" y="78" width="64" height="7" rx="3.5" fill="#FFFFFF"/>
+<path d="M84 100 Q88 96 92 100 M108 100 Q112 96 116 100" stroke="#2B2B2B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<path d="M88 114 Q100 124 112 114" stroke="#9A5B3C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="80" cy="110" r="5" fill="#F2A9A0" opacity="0.6"/>
+<circle cx="120" cy="110" r="5" fill="#F2A9A0" opacity="0.6"/>
+<ellipse cx="160" cy="76" rx="18" ry="24" fill="none" stroke="#2E7D5B" stroke-width="5"/>
+<path d="M148 66 L172 66 M146 76 L174 76 M148 86 L172 86 M154 56 L154 98 M160 53 L160 100 M166 56 L166 98" stroke="#9CCFB6" stroke-width="1.4"/>
+<line x1="158" y1="100" x2="152" y2="150" stroke="#2E7D5B" stroke-width="6" stroke-linecap="round"/>
+<circle cx="151" cy="160" r="10" fill="#F3CDAE"/>
+<circle cx="44" cy="170" r="9" fill="#D7E64A"/>
+</g>
+</svg>

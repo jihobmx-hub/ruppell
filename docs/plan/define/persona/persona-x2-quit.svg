@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t">
+<title id="t">반대 페르소나 배태수(가상 인물): 세워 둔 골프 가방 옆 37세 은행원 반신 일러스트</title>
+<defs><clipPath id="c"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+<circle cx="100" cy="100" r="96" fill="#ECE7F3"/>
+<g clip-path="url(#c)">
+<path d="M30 200 C34 158 58 142 96 142 C134 142 156 158 160 200 Z" fill="#5B5F66"/>
+<path d="M84 142 L96 170 L108 142 Z" fill="#FFFFFF"/>
+<path d="M93 146 L99 146 L101 176 L96 182 L91 176 Z" fill="#3D5A99"/>
+<rect x="86" y="122" width="20" height="22" rx="6" fill="#F1C7A3"/>
+<ellipse cx="96" cy="96" rx="31" ry="35" fill="#F6D2B4"/>
+<path d="M65 90 C62 62 80 54 98 54 C118 54 130 64 127 90 C122 80 114 70 100 70 C90 76 76 80 65 90 Z" fill="#1F1F1F"/>
+<path d="M78 102 L90 102 M102 102 L114 102" stroke="#2B2B2B" stroke-width="3" stroke-linecap="round"/>
+<path d="M78 92 L90 95 M102 95 L114 92" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M88 118 L104 118" stroke="#9A5B3C" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="65" cy="100" rx="4" ry="7" fill="#F1C7A3"/>
+<ellipse cx="127" cy="100" rx="4" ry="7" fill="#F1C7A3"/>
+<rect x="146" y="96" width="28" height="104" rx="10" fill="#7A8CA8"/>
+<rect x="146" y="120" width="28" height="8" fill="#56667F"/>
+<line x1="152" y1="96" x2="150" y2="70" stroke="#8C8C8C" stroke-width="3"/>
+<line x1="160" y1="96" x2="162" y2="64" stroke="#8C8C8C" stroke-width="3"/>
+<line x1="168" y1="96" x2="172" y2="72" stroke="#8C8C8C" stroke-width="3"/>
+<circle cx="150" cy="68" r="5" fill="#5A5A5A"/>
+<circle cx="162" cy="62" r="5" fill="#5A5A5A"/>
+<circle cx="172" cy="70" r="5" fill="#5A5A5A"/>
+</g>
+</svg>

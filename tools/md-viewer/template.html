@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RUPPELL 문서 보기</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{--bg:#f5f7fb;--side:#0A1228;--side-ink:#D9EBFD;--sky:#A2CAFC;--ink:#18202f;--muted:#667085;--line:#e3e8f0;--card:#fff;--blue:#1F4FFF}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:300px 1fr;height:100vh}
+aside{background:var(--side);color:var(--side-ink);overflow:auto;padding:20px 14px}
+aside h1{font-size:15px;letter-spacing:.2em;color:var(--sky);margin:0 6px 4px}
+aside .built{font-size:12px;opacity:.6;margin:0 6px 14px}
+#q{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #2A4A8A;background:#030814;color:var(--side-ink);font:inherit;margin-bottom:12px}
+.group{font-size:12px;opacity:.6;margin:14px 6px 4px}
+.item{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.item:hover{background:#13224a}
+.item.on{background:var(--blue);color:#fff;font-weight:700}
+main{overflow:auto;padding:32px 48px 80px}
+.doc{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 44px;line-height:1.75}
+.path{font-size:13px;color:var(--muted);margin-bottom:6px}
+.doc h1{font-size:28px;margin:.2em 0 .6em}
+.doc h2{font-size:21px;margin:1.6em 0 .5em;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{font-size:17px;margin:1.3em 0 .4em}
+.doc table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px;display:block;overflow-x:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.doc th{background:#eef2fa}
+.doc blockquote{margin:1em 0;padding:10px 16px;background:#f1f5ff;border-left:4px solid var(--blue);border-radius:6px;color:#334}
+.doc code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+.doc pre{background:#0A1228;color:#D9EBFD;padding:14px;border-radius:10px;overflow:auto}
+.doc pre code{background:none;color:inherit}
+.doc a{color:var(--blue)}
+mark{background:#ffe58a}
+@media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{max-height:40vh}main{padding:16px}.doc{padding:22px}}
+</style>
+</head>
+<body>
+<aside>
+  <h1>RUPPELL 문서</h1>
+  <p class="built">만든 시각: __BUILT__</p>
+  <input id="q" placeholder="문서 제목·내용 찾기">
+  <nav id="list"></nav>
+</aside>
+<main><article class="doc" id="doc"></article></main>
+<script>
+var DOCS = /*__DOCS__*/[];
+var cur = null;
+function group(p){ var i=p.lastIndexOf('/'); return i<0 ? '맨 위 폴더' : p.slice(0,i) }
+function name(p){ return p.split('/').pop().replace(/\.md$/i,'') }
+function list(){
+  var q=document.getElementById('q').value.trim().toLowerCase(), nav=document.getElementById('list'), g=null;
+  nav.textContent='';
+  DOCS.forEach(function(d,i){
+    if(q && d.path.toLowerCase().indexOf(q)<0 && d.text.toLowerCase().indexOf(q)<0) return;
+    if(group(d.path)!==g){ g=group(d.path); var h=document.createElement('div'); h.className='group'; h.textContent=g; nav.appendChild(h) }
+    var b=document.createElement('button'); b.className='item'+(i===cur?' on':''); b.textContent=name(d.path);
+    b.onclick=function(){ show(i) }; nav.appendChild(b);
+  });
+}
+function show(i){
+  cur=i; var d=DOCS[i], el=document.getElementById('doc');
+  var html = window.marked ? marked.parse(d.text) : '<pre>'+d.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>';
+  el.innerHTML='<div class="path">'+d.path+' · 고친 날짜 '+new Date(d.mtime).toLocaleString('ko-KR')+'</div>'+html;
+  el.querySelectorAll('a').forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    var j=DOCS.findIndex(function(x){return h && x.path.endsWith(decodeURI(h).replace(/^\.?\//,''))});
+    if(j>=0){ a.onclick=function(e){e.preventDefault();show(j)} } else a.target='_blank';
+  });
+  document.querySelector('main').scrollTop=0;
+  location.hash=encodeURIComponent(d.path); list();
+}
+document.getElementById('q').oninput=list;
+var start=DOCS.findIndex(function(d){return encodeURIComponent(d.path)===location.hash.slice(1)});
+if(start<0) start=Math.max(0,DOCS.findIndex(function(d){return /MVP/.test(d.path)}));
+list(); if(DOCS.length) show(start);
+</script>
+</body>
+</html>

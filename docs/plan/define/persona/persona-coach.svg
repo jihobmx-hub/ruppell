@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-labelledby="t">
+<title id="t">코치 페르소나 임태환(가상 인물): 호루라기를 목에 건 골프 레슨 코치 반신 일러스트</title>
+<defs><clipPath id="c"><circle cx="100" cy="100" r="96"/></clipPath></defs>
+<circle cx="100" cy="100" r="96" fill="#FBEBD3"/>
+<g clip-path="url(#c)">
+<path d="M34 200 C38 158 62 142 100 142 C138 142 162 158 166 200 Z" fill="#1E8C7E"/>
+<path d="M86 142 L100 158 L114 142 Z" fill="#E9F5F3"/>
+<rect x="90" y="122" width="20" height="22" rx="6" fill="#E3B48E"/>
+<ellipse cx="100" cy="98" rx="31" ry="35" fill="#EEC39F"/>
+<path d="M66 82 C68 58 86 50 100 50 C116 50 134 58 134 82 Z" fill="#FFFFFF"/>
+<path d="M66 82 L148 82 C150 88 140 90 130 88 L66 88 Z" fill="#1E8C7E"/>
+<circle cx="88" cy="102" r="3.4" fill="#2B2B2B"/>
+<circle cx="112" cy="102" r="3.4" fill="#2B2B2B"/>
+<path d="M82 94 L94 92 M106 92 L118 94" stroke="#2B2B2B" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M88 116 Q100 126 112 116" stroke="#9A5B3C" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<ellipse cx="69" cy="102" rx="4" ry="7" fill="#E3B48E"/>
+<ellipse cx="131" cy="102" rx="4" ry="7" fill="#E3B48E"/>
+<path d="M82 142 Q100 186 118 142" stroke="#F2B233" stroke-width="2.4" fill="none"/>
+<rect x="92" y="170" width="20" height="11" rx="5" fill="#C9CED6"/>
+<circle cx="96" cy="175.5" r="3" fill="#8D96A3"/>
+</g>
+</svg>

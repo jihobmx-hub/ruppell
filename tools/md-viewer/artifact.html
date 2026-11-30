@@ -1,0 +1,120 @@
+<title>RUPPELL 문서 보기</title>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<style>
+:root{--bg:#f5f7fb;--side:#0A1228;--side-ink:#D9EBFD;--sky:#A2CAFC;--ink:#18202f;--muted:#667085;--line:#e3e8f0;--card:#fff;--blue:#1F4FFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:300px 1fr;height:100vh}
+aside{background:var(--side);color:var(--side-ink);overflow:auto;padding:20px 14px}
+aside h1{font-size:15px;letter-spacing:.2em;color:var(--sky);margin:0 6px 4px}
+aside .built{font-size:12px;opacity:.6;margin:0 6px 14px}
+.sync{width:100%;padding:10px;border:0;border-radius:9px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-bottom:8px}
+.sync:disabled{opacity:.5;cursor:wait}
+.syncmsg{font-size:12px;margin:0 4px 12px;color:var(--sky);line-height:1.5}
+#q{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #2A4A8A;background:#030814;color:var(--side-ink);font:inherit;margin-bottom:12px}
+.group{font-size:12px;opacity:.6;margin:14px 6px 4px}
+.item{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.item:hover{background:#13224a}
+.item.on{background:var(--blue);color:#fff;font-weight:700}
+main{overflow:auto;padding:32px 48px 80px}
+.doc{max-width:860px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 44px;line-height:1.75}
+.path{font-size:13px;color:var(--muted);margin-bottom:6px}
+.doc h1{font-size:28px;margin:.2em 0 .6em}
+.doc h2{font-size:21px;margin:1.6em 0 .5em;padding-bottom:6px;border-bottom:2px solid var(--line)}
+.doc h3{font-size:17px;margin:1.3em 0 .4em}
+.doc table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14px;display:block;overflow-x:auto}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.doc th{background:#eef2fa}
+.doc blockquote{margin:1em 0;padding:10px 16px;background:#f1f5ff;border-left:4px solid var(--blue);border-radius:6px;color:#334}
+.doc code{background:#eef1f6;padding:1px 5px;border-radius:4px;font-size:.92em}
+.doc pre{background:#0A1228;color:#D9EBFD;padding:14px;border-radius:10px;overflow:auto}
+.doc pre code{background:none;color:inherit}
+.doc a{color:var(--blue)}
+mark{background:#ffe58a}
+@media (max-width:760px){body{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{max-height:40vh}main{padding:16px}.doc{padding:22px}}
+</style>
+<aside>
+  <h1>RUPPELL 문서</h1>
+  <p class="built" id="built">문서 불러오는 중…</p>
+  <button id="sync" class="sync" type="button" hidden>최신 문서로 바꾸기</button>
+  <p id="syncmsg" class="syncmsg" hidden></p>
+  <input id="pick" type="file" webkitdirectory multiple hidden>
+  <input id="q" placeholder="문서 제목·내용 찾기">
+  <nav id="list"></nav>
+</aside>
+<main><article class="doc" id="doc"></article></main>
+<script>
+var DOCS = [];
+var cur = null;
+function group(p){ var i=p.lastIndexOf('/'); return i<0 ? '맨 위 폴더' : p.slice(0,i) }
+function name(p){ return p.split('/').pop().replace(/\.md$/i,'') }
+function list(){
+  var q=document.getElementById('q').value.trim().toLowerCase(), nav=document.getElementById('list'), g=null;
+  nav.textContent='';
+  DOCS.forEach(function(d,i){
+    if(q && d.path.toLowerCase().indexOf(q)<0 && d.text.toLowerCase().indexOf(q)<0) return;
+    if(group(d.path)!==g){ g=group(d.path); var h=document.createElement('div'); h.className='group'; h.textContent=g; nav.appendChild(h) }
+    var b=document.createElement('button'); b.className='item'+(i===cur?' on':''); b.textContent=name(d.path);
+    b.onclick=function(){ show(i) }; nav.appendChild(b);
+  });
+}
+function show(i){
+  cur=i; var d=DOCS[i], el=document.getElementById('doc');
+  var html = window.marked ? marked.parse(d.text) : '<pre>'+d.text.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</pre>';
+  el.innerHTML='<div class="path">'+d.path+' · 고친 날짜 '+new Date(d.mtime).toLocaleString('ko-KR')+'</div>'+html;
+  el.querySelectorAll('a').forEach(function(a){
+    var h=a.getAttribute('href')||'';
+    var j=DOCS.findIndex(function(x){return h && x.path.endsWith(decodeURI(h).replace(/^\.?\//,''))});
+    if(j>=0){ a.onclick=function(e){e.preventDefault();show(j)} } else a.target='_blank';
+  });
+  document.querySelector('main').scrollTop=0;
+  list();
+}
+document.getElementById('q').oninput=list;
+function load(snap){
+  var keep = cur!=null && DOCS[cur] ? DOCS[cur].path : decodeURIComponent(location.hash.slice(1));
+  DOCS = snap.docs.map(function(d){return d.data()}).filter(function(d){return d && d.path}).sort(function(a,b){return a.path.localeCompare(b.path,'ko')});
+  var latest = DOCS.reduce(function(m,d){return d.mtime>m?d.mtime:m},'');
+  document.getElementById('built').textContent = '문서 '+DOCS.length+'개 · 마지막 수정 '+(latest?new Date(latest).toLocaleString('ko-KR'):'-');
+  var i = DOCS.findIndex(function(d){return d.path===keep});
+  if(i<0) i = Math.max(0, DOCS.findIndex(function(d){return /MVP/.test(d.path)}));
+  var y = document.querySelector('main').scrollTop, same = cur===i;
+  list(); if(DOCS.length){ show(i); if(same) document.querySelector('main').scrollTop=y; }
+}
+(async function(){
+  var c = window.claude; var db = c && c.use ? await c.use('db') : null;
+  if(!db){ document.getElementById('built').textContent='로그인해야 문서를 볼 수 있어요'; return }
+  db.collection('docs').onSnapshot(load, function(){ document.getElementById('built').textContent='문서를 불러오지 못했어요' });
+
+  // 최신화 버튼: RUPPELL 폴더를 고르면 그 안의 .md 파일을 읽어 화면 저장소에 넣음 (편집 권한 있는 사람만)
+  var user = c.use ? await c.use('user') : null;
+  var canEdit = false; try { canEdit = !!(user && await user.canEdit()) } catch(e) {}
+  if(!canEdit) return;
+  var btn=document.getElementById('sync'), pick=document.getElementById('pick'), msg=document.getElementById('syncmsg');
+  btn.hidden=false; msg.hidden=false; msg.textContent='누르고 바탕화면의 RUPPELL 폴더를 고르세요';
+  btn.onclick=function(){ pick.value=''; pick.click() };
+  var SKIP=['node_modules','.git','.npd','.temp','site','prototype','tools','.claude'];
+  async function idOf(p){ var h=await crypto.subtle.digest('SHA-1', new TextEncoder().encode(p)); return 'd-'+Array.from(new Uint8Array(h)).map(function(b){return b.toString(16).padStart(2,'0')}).join('').slice(0,16) }
+  pick.onchange=async function(){
+    var files=Array.from(pick.files||[]).filter(function(f){
+      var parts=(f.webkitRelativePath||f.name).split('/').slice(1);
+      return /\.md$/i.test(f.name) && parts.length && !parts.slice(0,-1).some(function(s){return SKIP.indexOf(s)>=0});
+    });
+    if(!files.length){ msg.textContent='.md 문서가 없어요. RUPPELL 폴더를 골랐는지 확인해 주세요'; return }
+    btn.disabled=true; btn.textContent='바꾸는 중…';
+    try{
+      var seen={}, changed=0;
+      var have={}; DOCS.forEach(function(d){ have[d.path]=d });
+      for(var i=0;i<files.length;i++){
+        var f=files[i], path=f.webkitRelativePath.split('/').slice(1).join('/');
+        var text=await f.text(), id=await idOf(path); seen[id]=1;
+        if(have[path] && have[path].text===text) continue;
+        await db.doc('docs/'+id).set({path:path, text:text, mtime:new Date(f.lastModified).toISOString()}); changed++;
+      }
+      var old=(await db.collection('docs').get()).docs.filter(function(d){return !seen[d.id]});
+      for(var j=0;j<old.length;j++){ await db.doc('docs/'+old[j].id).delete() }
+      msg.textContent='완료: 문서 '+files.length+'개 확인 · '+changed+'개 바뀜'+(old.length?' · '+old.length+'개 지움':'')+' ('+new Date().toLocaleTimeString('ko-KR')+')';
+    }catch(e){ msg.textContent='최신화하지 못했어요. 잠시 뒤 다시 눌러 주세요' }
+    btn.disabled=false; btn.textContent='최신 문서로 바꾸기';
+  };
+})();
+</script>
