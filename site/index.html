@@ -71,7 +71,7 @@ a{color:inherit}
 .logo-3d img{width:100%;height:auto}
 .logo-3d .ghost{position:absolute;inset:0;transform:translateZ(-70px);background:var(--blue);-webkit-mask:url("assets/logo.png") center/100% 100% no-repeat;mask:url("assets/logo.png") center/100% 100% no-repeat;opacity:.9}
 .logo-3d .front{position:relative;transform:translateZ(30px);filter:drop-shadow(0 10px 24px rgba(31,79,255,.35))}
-.hero h1{font-weight:900;font-size:clamp(1.75rem,8.2vw,4.4rem);line-height:1.12;letter-spacing:-.02em;margin:0;color:var(--white)}
+.hero h1{font-weight:900;font-size:clamp(1.6rem,7.4vw,4.4rem);line-height:1.12;letter-spacing:-.02em;margin:0;color:var(--white)}
 .hero h1 em{font-style:normal;color:var(--sky)}
 .hero .lead{margin:1.1rem 0 0;font-size:clamp(1rem,2.6vw,1.15rem);color:var(--ice);max-width:32ch;opacity:.92}
 .hero .from{margin:.9rem 0 0;font-size:.95rem;color:var(--muted)}
@@ -314,6 +314,53 @@ footer img{height:16px;width:auto;opacity:.8}
 .spots li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;align-items:center;padding:1.1rem 0;border-bottom:1px solid var(--line);font-size:1.05rem;font-weight:700;color:var(--white)}
 .spots b{font-weight:900;color:var(--sky)}
 .spots .tag{font-style:normal;font-size:.7rem;font-weight:800;letter-spacing:.06em;color:var(--ink);background:var(--sky);border-radius:999px;padding:.2rem .6rem;margin-left:.5rem;vertical-align:middle}
+
+/* ===== 임시 버전 추가분 ===== */
+.tbd{background:#ffd84d;color:#000;font-weight:800;padding:.05em .4em;border-radius:4px;font-style:normal}
+.draftbar{position:fixed;left:50%;top:66px;transform:translateX(-50%);z-index:45;background:#ffd84d;color:#000;font-weight:800;font-size:.78rem;padding:.35rem .9rem;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.4);white-space:nowrap}
+.hero .eyebrow{margin:0 0 .9rem;display:inline-flex;align-items:center;gap:.6rem;font-weight:800;font-size:clamp(.9rem,2.6vw,1.05rem);color:var(--sky)}
+.hero .eyebrow::before{content:"";width:28px;height:2px;background:var(--sky)}
+.hero .facts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.2rem 0 0;padding:0;list-style:none}
+.hero .facts li{border:1px solid var(--line-2);border-radius:999px;padding:.3rem .85rem;font-size:.9rem;font-weight:700;color:var(--ice)}
+.hero .facts li b{color:var(--white)}
+.why{display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0}
+@media (min-width:860px){.why{grid-template-columns:repeat(3,1fr)}}
+.why li{list-style:none;border:1px solid var(--line);border-radius:6px;background:var(--ink-2);padding:22px 20px 24px;display:flex;flex-direction:column;gap:.7rem}
+.why .q{margin:0;font-size:.92rem;color:var(--muted);font-weight:700}
+.why .q::before{content:"Q. ";color:var(--sky)}
+.why h3{margin:0;font-size:1.25rem;font-weight:900;color:var(--white);line-height:1.3}
+.why p{margin:0;color:var(--ice);font-size:.95rem}
+.why .no{font-weight:900;font-size:.8rem;letter-spacing:.12em;color:var(--blue)}
+.proof{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:.5rem;padding:0;list-style:none}
+.proof li{font-size:.84rem;font-weight:700;color:var(--sky);border:1px solid var(--line-2);border-radius:999px;padding:.25rem .75rem}
+.ccard .info{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem .8rem;font-size:.88rem;border-top:1px solid var(--line);padding-top:.75rem}
+.ccard .info dt{color:var(--muted);font-weight:700}
+.ccard .info dd{margin:0;color:var(--white);font-weight:700}
+.team{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.team{grid-template-columns:1.4fr 1fr 1fr}.team .t1{grid-row:span 2}}
+.team figure{margin:0;position:relative;overflow:hidden;border-radius:6px;aspect-ratio:3/4;background:#0A1228}
+@media (min-width:860px){.team .t1{aspect-ratio:auto}}
+.team img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.team figure:hover img{transform:scale(1.04)}
+.team figcaption{position:absolute;left:10px;bottom:10px;font-size:.78rem;font-weight:800;color:#fff;background:rgba(5,7,13,.75);border-radius:999px;padding:.2rem .7rem}
+.photos{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (min-width:860px){.photos{grid-template-columns:2fr 1fr 1fr}}
+.photos div{aspect-ratio:4/3;border:2px dashed #ffd84d;border-radius:6px;display:grid;place-items:center;text-align:center;color:#ffd84d;font-weight:800;font-size:.9rem;padding:12px;background:rgba(255,216,77,.04)}
+@media (min-width:860px){.photos div:first-child{grid-row:span 2;aspect-ratio:auto}}
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-weight:900;font-size:1.05rem;color:var(--white)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.4rem;color:var(--sky);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .a{margin:0 0 1.2rem;color:var(--ice)}
+.spots li{grid-template-columns:3.2rem 1fr auto}
+.spots .addr{display:block;font-size:.85rem;font-weight:500;color:var(--muted);margin-top:.15rem}
+.spots .map{font-size:.82rem;font-weight:800;color:var(--sky);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+.spots .map:hover{border-color:var(--sky);color:var(--white)}
+.biz{display:block;width:100%;margin-top:.6rem;line-height:1.8}
+.nw{white-space:nowrap}
+@media (max-width:859px){.team figure:last-child{grid-column:1/-1;aspect-ratio:4/3}}
 </style>
 </head>
 <body>
@@ -342,14 +389,18 @@ footer img{height:16px;width:auto;opacity:.8}
         <img class="front" src="assets/logo.png" alt="">
       </div>
     </div>
-    <h1><span style="white-space:nowrap">국가대표 출신 코치의</span><br><em>BMX 정규 클래스</em></h1>
-    <p class="lead">밸런스바이크부터 엘리트까지, 연령·레벨별 반 운영.<br>최소 인원이 모이면 바로 개강합니다.</p>
-    <p class="from"><b>5개 반</b> 운영 · 훈련장 3곳 · 헤드 코치 직접 지도</p>
+    <p class="eyebrow">밸런스바이크부터 엘리트까지</p>
+    <h1><span style="white-space:nowrap">국가대표 출신 코치가</span><br><em style="white-space:nowrap">아이 나이·실력에 맞춰</em><br>직접 가르칩니다</h1>
+    <p class="lead">BMX 정규 클래스. 연령·레벨별 5개 반, 최소 인원이 모이면 바로 개강합니다.</p>
+    <ul class="facts">
+      <li>수업 <b>주 1회</b></li>
+      <li>수강료 <b>상담 시 안내</b></li>
+      <li>훈련장 <b>4곳</b></li>
+      <li>헤드 코치 <b>직접 지도</b></li>
+    </ul>
     <div class="acts">
-      <a class="btn" href="#apply">신청하기 <span class="arr">→</span></a>
-      <a class="link" href="https://jihobmx-hub.github.io/ruppell-online/" target="_blank" rel="noopener">온라인 코칭 받기 <span class="arr">↗</span></a>
+      <a class="btn" href="#classes" data-track="hero_cta">우리 아이 반 찾기 <span class="arr">↓</span></a>
     </div>
-    <p class="online-note">거리·시간이 맞지 않다면 온라인 영상 코칭으로도 배울 수 있습니다.</p>
     <p class="meta"><span>RUPPELL BMX ACADEMY</span></p>
   </div>
   <p class="vert">Heading to the top, staying at the top.</p>
@@ -363,6 +414,21 @@ footer img{height:16px;width:auto;opacity:.8}
 </div>
 
 <main id="main">
+
+  <section class="s wrap" id="why" aria-labelledby="why-h">
+    <div class="s-head rv">
+      <p class="k">왜 RUPPELL인가요</p>
+      <h2 id="why-h">학부모님이 가장 많이 걱정하시는<br>세 가지에 답합니다</h2>
+    </div>
+    <ul class="why rv">
+      <li><span class="no">01</span><p class="q">우리 아이가 너무 어린데 괜찮을까요?</p><h3>나이·실력별로 반을 나눠요</h3><p>만 1~3세, 4~7세 밸런스바이크반부터 입문·중급·엘리트반까지. 같은 또래, 비슷한 실력끼리 배웁니다.</p></li>
+      <li><span class="no">02</span><p class="q">누가 가르치나요? 안전한가요?</p><h3>국가대표 출신 헤드 코치가 직접</h3><p><span class="nw">BMX 프리스타일 국가대표 출신</span> 헤드 코치가 <span class="nw">모든 반을 직접 지도합니다.</span><br><span class="nw">모든 수업은 헬멧 착용이 필수입니다.</span></p></li>
+      <li><span class="no">03</span><p class="q">주 1회 수업으로 실력이 늘까요?</p><h3>수업 없는 날에도 영상 피드백</h3><p>입문·초급반과 중급반은 평일에 연습 영상을 보내면 일주일에 두 번 봐 드려요. 엘리트반은 평일 온라인 코칭까지.</p></li>
+    </ul>
+    <ul class="proof rv">
+      <li>BMX 프리스타일 국가대표</li><li>하계 청소년 국가대표 코치</li><li>전문스포츠지도사 2급</li><li>경희대학교 스포츠지도학과 출신</li>
+    </ul>
+  </section>
 
   <section class="s wrap" id="classes" aria-labelledby="classes-h">
     <div class="s-head rv">
@@ -400,22 +466,53 @@ footer img{height:16px;width:auto;opacity:.8}
           <li>BMX 프리스타일 국가대표</li>
           <li>하계 청소년 국가대표 코치</li>
           <li>전문스포츠지도사 2급</li>
-          <li>경희대 스포츠지도학과 출신</li>
+          <li>경희대학교 스포츠지도학과 출신</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <section class="s wrap" id="photos" aria-labelledby="photos-h">
+    <div class="s-head rv">
+      <p class="k">RUPPELL BMX TEAM</p>
+      <h2 id="photos-h">RUPPELL 이름으로 달리는 선수들</h2>
+      <p>RUPPELL BMX TEAM 선수들이 지금 대회 현장에서 함께 뛰고 있습니다.</p>
+    </div>
+    <div class="team rv">
+      <figure class="t1"><img src="assets/team-air1.jpg" alt="RUPPELL 선수의 대회 점프" loading="lazy"></figure>
+      <figure><img src="assets/team-air2.jpg" alt="RUPPELL 선수의 대회 점프" loading="lazy"></figure>
+      <figure><img src="assets/team-ride.jpg" alt="RUPPELL 선수의 라이딩" loading="lazy"></figure>
+      <figure><img src="assets/team-medal.jpg" alt="2026 KBF 회장배 대회 시상대의 RUPPELL 선수" loading="lazy"><figcaption>2026 KBF 회장배 대회</figcaption></figure>
+      <figure><img src="assets/team-group.jpg" alt="RUPPELL BMX TEAM 단체 사진" loading="lazy"><figcaption>RUPPELL BMX TEAM</figcaption></figure>
     </div>
   </section>
 
   <section class="s wrap" id="spots" aria-labelledby="spots-h">
     <div class="s-head rv">
       <p class="k">훈련 장소</p>
-      <h2 id="spots-h">훈련장 3곳</h2>
+      <h2 id="spots-h">훈련장 4곳</h2>
     </div>
     <ul class="spots rv">
-      <li><b>01</b><span>여기산 X게임장</span></li>
-      <li><b>02</b><span>안산 호수공원 스케이트파크</span></li>
-      <li><b>03</b><span>여의롤장 <i class="tag">BALANCE BIKE</i></span></li>
+      <li><b>01</b><span>여기산 X게임장 <i class="tag">BALANCE · BMX</i></span><a class="map" href="https://map.naver.com/p/search/%EC%97%AC%EA%B8%B0%EC%82%B0%20X%EA%B2%8C%EC%9E%84%EC%9E%A5" target="_blank" rel="noopener">지도 ↗</a></li>
+      <li><b>02</b><span>안산 호수공원 스케이트파크 <i class="tag">BALANCE · BMX</i></span><a class="map" href="https://map.naver.com/p/search/%EC%95%88%EC%82%B0%20%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%ED%8C%8C%ED%81%AC" target="_blank" rel="noopener">지도 ↗</a></li>
+      <li><b>03</b><span>여의롤장 <i class="tag">BALANCE</i></span><a class="map" href="https://map.naver.com/p/search/%EC%97%AC%EC%9D%98%EB%A1%A4%EC%9E%A5" target="_blank" rel="noopener">지도 ↗</a></li>
+      <li><b>04</b><span>춘천 송암 X게임장 <i class="tag">BMX</i></span><a class="map" href="https://map.naver.com/p/search/%EC%B6%98%EC%B2%9C%20%EC%86%A1%EC%95%94%20X%EA%B2%8C%EC%9E%84%EC%9E%A5" target="_blank" rel="noopener">지도 ↗</a></li>
     </ul>
+    <p class="fine rv">훈련 장소는 반 구성과 일정에 따라 바뀔 수 있어요. 정확한 장소는 상담 때 안내드립니다.</p>
+  </section>
+
+  <section class="s wrap" id="faq" aria-labelledby="faq-h">
+    <div class="s-head rv">
+      <p class="k">자주 묻는 질문</p>
+      <h2 id="faq-h">신청 전에 궁금한 것들</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>수강료는 얼마인가요?</summary><p class="a">반에 따라 달라서 상담 때 안내드립니다. 신청서를 보내 주시면 감독이 직접 연락드려요.</p></details>
+      <details><summary>언제, 일주일에 몇 번 하나요?</summary><p class="a">모든 반이 주 1회입니다. 밸런스바이크반은 1시간, 입문·초급반과 중급반은 2시간, 엘리트반은 2시간 30분 수업해요. 요일과 시간은 반이 꾸려지면 상담 때 정해 안내드립니다.</p></details>
+      <details><summary>자전거나 헬멧이 없어도 되나요?</summary><p class="a">자전거와 헬멧은 각자 준비해 주셔야 해요. 헬멧은 모든 수업에서 필수입니다. 어떤 걸 사야 할지 모르시면 상담 때 알려 드려요.</p></details>
+      <details><summary>최소 인원이 안 모이면 어떻게 되나요?</summary><p class="a">신청 순서대로 대기하시고, 인원이 모이면 감독이 바로 연락드립니다.</p></details>
+      <details><summary>신청하면 바로 결제하나요?</summary><p class="a">아니요. 신청서는 상담 요청이에요. 감독이 전화나 문자로 연락드려 상담한 뒤 등록을 확정합니다.</p></details>
+    </div>
   </section>
 
   <section class="s wrap" id="apply" aria-labelledby="form-h">
@@ -426,7 +523,7 @@ footer img{height:16px;width:auto;opacity:.8}
           <h2 id="form-h">작성 1분,<br>감독이 직접 연락</h2>
         </div>
         <p>신청서가 들어오면 감독이 순서대로 전화나 문자로 연락드립니다.</p>
-        <p class="mini">문의 · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></p>
+        <p class="mini">문의 · 전화 <a href="tel:01074858084">010-7485-8084</a> · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></p>
       </div>
 
       <div>
@@ -510,6 +607,7 @@ footer img{height:16px;width:auto;opacity:.8}
   <div class="wrap">
     <img src="assets/logo.png" alt="RUPPELL BMX TEAM" width="110" height="16">
     <span>RUPPELL BMX ACADEMY · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></span>
+    <span class="biz">대표 이지호 · 사업자등록번호 675-54-01021 · 연락처 <a href="tel:01074858084">010-7485-8084</a></span>
   </div>
 </footer>
 
@@ -617,17 +715,20 @@ footer img{height:16px;width:auto;opacity:.8}
 </script>
 
 <script>
+function track(name, params){ try{ if (window.GA4_ID && window.gtag) gtag("event", name, params || {}); }catch(e){} }
+</script>
+<script>
 // ▼ 감독님 구글 시트 연결 주소 (Apps Script 웹 앱 배포 주소). 비어 있으면 "준비 중"으로 보여요.
 var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nqeuODrxMstkMf6Q0OgrNrAdxP4pWmNscIB-s2fxB1s/exec";
 
 (function(){
   // 반 정보: 최소 개설 인원(min), 이미 다니는 학생 수(base). 구글 시트 쪽 Code.gs와 같아야 해요.
   var CLASSES=[
-    {id:"balance13",name:"밸런스바이크반 1 ~ 3세",en:"BALANCE BIKE · AGE 1-3",big:"BALANCE",age:"AGE 1-3",who:"페달 없는 자전거로 균형 잡는 법과 안전하게 타는 습관을 익혀요",min:5,base:0,ages:[1,2,3],bg:"assets/bgs-balance.jpg"},
-    {id:"balance47",name:"밸런스바이크반 4 ~ 7세",en:"BALANCE BIKE · AGE 4-7",big:"BALANCE",age:"AGE 4-7",who:"친구들과 겨루며 해내는 기쁨을 맛보고, 대회처럼 실제로 달려 봐요",min:3,base:0,ages:[4,5,6,7],bg:"assets/bgs-balance.jpg"},
-    {id:"beginner",name:"입문·초급반",en:"BEGINNER CLASS",big:"BEGINNER",bg:"assets/bgs-beginner.jpg",who:"BMX를 처음 타는 친구들 반이에요. 평일에 연습 영상을 보내면 일주일에 두 번 봐 드려요",min:3,base:0,ages:null},
-    {id:"intermediate",name:"중급반",en:"INTERMEDIATE CLASS",big:"INTER",bg:"assets/bgs-inter.jpg",who:"기본기를 다진 친구들이 기술을 넓혀 가요. 연습 영상은 일주일에 두 번 봐 드려요",min:2,base:0,ages:null},
-    {id:"elite",name:"엘리트반",en:"ELITE CLASS",big:"ELITE",bg:"assets/bgs-elite.jpg",who:"대회를 준비하는 선수 반이에요. 주말에 2시간 30분 훈련하고 평일에는 온라인으로 코칭해요",min:1,base:1,ages:null}
+    {id:"balance13",place:"여의롤장 · 여기산 · 안산",time:"주 1회 · 1시간",fee:"상담 시 안내",name:"밸런스바이크반 1 ~ 3세",en:"BALANCE BIKE · AGE 1-3",big:"BALANCE",age:"AGE 1-3",who:"페달 없는 자전거로 균형 잡는 법과 안전하게 타는 습관을 익혀요",min:5,base:0,ages:[1,2,3],bg:"assets/bgs-balance.jpg"},
+    {id:"balance47",place:"여의롤장 · 여기산 · 안산",time:"주 1회 · 1시간",fee:"상담 시 안내",name:"밸런스바이크반 4 ~ 7세",en:"BALANCE BIKE · AGE 4-7",big:"BALANCE",age:"AGE 4-7",who:"밸런스바이크 대회 출전에 초점을 맞춘 반이에요. 실제 대회처럼 달리며 기록과 자신감을 키워요",min:3,base:0,ages:[4,5,6,7],bg:"assets/bgs-balance.jpg"},
+    {id:"beginner",place:"여기산 · 안산 · 춘천 송암",time:"주 1회 · 2시간",fee:"상담 시 안내",name:"입문·초급반",en:"BEGINNER CLASS",big:"BEGINNER",bg:"assets/bgs-beginner.jpg",who:"BMX를 처음 타는 친구들 반이에요. 평일에 연습 영상을 보내면 일주일에 두 번 봐 드려요",min:3,base:0,ages:null},
+    {id:"intermediate",place:"여기산 · 안산 · 춘천 송암",time:"주 1회 · 2시간",fee:"상담 시 안내",name:"중급반",en:"INTERMEDIATE CLASS",big:"INTER",bg:"assets/bgs-inter.jpg",who:"기본기를 다진 친구들이 기술을 넓혀 가요. 연습 영상은 일주일에 두 번 봐 드려요",min:2,base:0,ages:null},
+    {id:"elite",place:"여기산 · 안산 · 춘천 송암",time:"주 1회 · 2시간 30분",fee:"상담 시 안내",name:"엘리트반",en:"ELITE CLASS",big:"ELITE",bg:"assets/bgs-elite.jpg",who:"대회를 준비하는 선수 반이에요. 주 1회 2시간 30분 훈련하고 평일에는 온라인으로 코칭해요",min:1,base:1,ages:null}
   ];
   var byId={}; CLASSES.forEach(function(c){byId[c.id]=c});
   var serverCounts=null;
@@ -663,12 +764,19 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nq
       top.appendChild(el("span","pill"+(open?" open":""), open?(c.base&&n===c.base?"운영 중":"개설 확정"):"모집 중"));
       body.appendChild(top);
       body.appendChild(el("p","who",c.who));
+      var info=el("dl","info");
+      [["장소",c.place],["수업",c.time],["수강료",c.fee]].forEach(function(r){
+        info.appendChild(el("dt",null,r[0]));
+        var dd=el("dd"); if(r[1]) dd.textContent=r[1]; else dd.appendChild(el("mark","tbd","확인 필요"));
+        info.appendChild(dd);
+      });
+      body.appendChild(info);
       var dots=el("div","seats"); var total=Math.max(c.min,n);
       for(var i=0;i<total;i++) dots.appendChild(el("span","seat"+(i<n?" on":"")));
       dots.setAttribute("aria-hidden","true"); body.appendChild(dots);
       body.appendChild(el("p","need"+(open?" open":""), open ? (c.base&&n===c.base?"지금 수업 중 · 바로 합류 가능":"인원 충족 · 첫 수업 날짜 안내 예정") : need+"명만 더 모이면 개강"));
       var b=el("button","btn ghost","이 반 신청하기"); b.type="button";
-      b.addEventListener("click",function(){cs.value=c.id; $("apply").scrollIntoView({behavior:"smooth"}); setTimeout(function(){$("f-child").focus({preventScroll:true})},500)});
+      b.addEventListener("click",function(){track("class_select",{class_id:c.id}); cs.value=c.id; $("apply").scrollIntoView({behavior:"smooth"}); setTimeout(function(){$("f-child").focus({preventScroll:true})},500)});
       body.appendChild(b);
       card.appendChild(body);
       grid.appendChild(card);
@@ -720,7 +828,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nq
         if(res && res.counts){ serverCounts=res.counts; render() }
         if(res && res.ok){
           try{ localStorage.setItem("ruppell-sent",String(Date.now())) }catch(err){}
-          toast("ok","신청이 접수되었습니다. 감독이 전화나 문자로 확인한 뒤 모집 현황에 반영됩니다.");
+          track("form_submit"); toast("ok","신청이 접수되었습니다. 감독이 전화나 문자로 확인한 뒤 모집 현황에 반영됩니다.");
           $("form").reset();
         } else if(res && res.error==="duplicate"){
           toast("bad","같은 번호로 이 반에 이미 신청되어 있습니다. 수정 사항은 인스타그램 DM으로 알려 주세요.");
@@ -748,6 +856,16 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nq
     if(res && res.counts){ serverCounts=res.counts; render() }
   }).catch(function(){ clearTimeout(timer); status("모집 현황을 불러오지 못했습니다. 신청은 그대로 하실 수 있습니다.") });
 })();
+</script>
+<script>
+// ▼ 측정(3회차 GA4 실습 때 채워요). 비어 있으면 아무것도 보내지 않아요.
+var GA4_ID = "";
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+if (GA4_ID){ var g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID; document.head.appendChild(g); gtag("js", new Date()); gtag("config", GA4_ID); }
+document.addEventListener("click", function(e){ var a=e.target.closest("[data-track]"); if (a) track(a.getAttribute("data-track")); });
+(function(){ var started=false; var f=document.getElementById("form"); if(!f) return;
+  f.addEventListener("focusin", function(){ if(!started){ started=true; track("form_start"); } }); })();
 </script>
 </body>
 </html>
