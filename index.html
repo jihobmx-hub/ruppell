@@ -81,8 +81,8 @@ button.ghost:hover{border-color:var(--sky)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
 
-.coachstrip{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
-.coachstrip img{width:150px;height:170px;object-fit:cover;border-radius:14px}
+.coachstrip{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px}
+.coachstrip img{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 0;border-radius:14px;background:#000}
 .coachstrip .name{font-weight:900;font-style:italic;font-size:1.6rem;margin:.1rem 0 .4rem;line-height:1.1}
 .coachstrip ul{margin:0;padding-left:1.1rem;font-size:.92rem;display:grid;grid-template-columns:1fr 1fr;gap:.1rem 1.2rem}
 .spots{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;align-items:center;margin-top:1rem}
@@ -120,7 +120,7 @@ td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .coachbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:.9rem}
 footer{color:var(--muted);font-size:.82rem;padding-block:1rem 2.5rem;display:flex;flex-direction:column;gap:.6rem}
 footer img{height:20px;width:auto;opacity:.8;align-self:flex-start}
-@media (max-width:640px){form{grid-template-columns:1fr}.coachstrip{grid-template-columns:96px 1fr}.coachstrip img{width:96px;height:120px}.coachstrip ul{grid-template-columns:1fr}}
+@media (max-width:640px){form{grid-template-columns:1fr}.coachstrip{grid-template-columns:120px 1fr}.coachstrip ul{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:no-preference){.seat.on{transition:background .3s}.hero h1,.hero .lead{animation:rise .7s ease-out both}.hero .lead{animation-delay:.12s}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 </style>
@@ -159,7 +159,7 @@ footer img{height:20px;width:auto;opacity:.8;align-self:flex-start}
       <h2 id="coach-intro-h">헤드 코치가 직접 가르쳐요</h2>
     </div>
     <div class="coachstrip">
-      <img src="assets/coach.jpg" alt="헤드 코치 이지호">
+      <img src="assets/coach-waist.jpg" alt="헤드 코치 이지호" width="900" height="1347">
       <div>
         <p class="eyebrow">HEAD COACH</p>
         <p class="name">JIHO LEE</p>
