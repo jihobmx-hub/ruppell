@@ -63,11 +63,12 @@ h2{font-weight:900;font-style:normal;font-size:clamp(1.7rem,4.4vw,2.5rem);line-h
 .thumb{position:relative;height:150px;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#0b2a8f 0%,var(--blue) 55%,#6aa2ff 100%)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .thumb.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(3,8,20,.75),rgba(3,8,20,.25))}
+.thumb .big img{width:auto;height:auto;max-width:80%;max-height:58px;filter:drop-shadow(0 2px 14px rgba(3,8,20,.55))}
 .thumb .big{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;font-family:var(--f-logo);font-weight:900;font-style:normal;font-size:2.3rem;letter-spacing:.01em;line-height:1;color:var(--white);text-shadow:0 2px 18px rgba(3,8,20,.5)}
 .thumb .count{position:absolute;z-index:2;right:10px;bottom:10px;background:rgba(3,8,20,.82);border:1.5px solid var(--sky);border-radius:12px;padding:.25rem .65rem;font-weight:900;font-style:normal;font-size:1.7rem;line-height:1.1;color:var(--ice);font-variant-numeric:tabular-nums}
 .thumb .count small{font-size:1rem;color:var(--sky)}
 .head{display:flex;align-items:center;gap:14px;padding:0 6px}
-.head .num{font-weight:900;font-style:normal;font-size:2rem;color:var(--sky);line-height:1}
+.head .num{flex:none;white-space:nowrap;font-weight:900;font-style:normal;font-size:2rem;color:var(--sky);line-height:1}
 .head .en{font-family:var(--f-logo);font-style:normal;font-weight:800;font-size:.95rem;letter-spacing:.02em;line-height:1.25;margin:0;color:var(--ice)}
 .head .ko{font-size:.92rem;color:var(--sky);margin:0}
 .head .pill{margin-left:auto}
@@ -306,7 +307,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nq
       var card=el("article","card");
       var thumb=el("div","thumb");
       if(c.img){ var im=el("img"); im.src=c.img; im.alt=""; im.loading="lazy"; thumb.appendChild(im); thumb.classList.add("photo") }
-      thumb.appendChild(el("div","big",c.big));
+      var big=el("div","big"), wm=document.createElement("img"); wm.src="assets/word-"+c.big.toLowerCase()+".png"; wm.alt=c.big; big.appendChild(wm); thumb.appendChild(big);
       var num=el("div","count"); num.appendChild(document.createTextNode(String(n)));
       num.appendChild(el("small",null," / "+c.min));
       num.setAttribute("aria-label","신청 "+n+"명, 최소 "+c.min+"명");
