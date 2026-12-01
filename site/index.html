@@ -307,7 +307,7 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nq
       var card=el("article","card");
       var thumb=el("div","thumb");
       if(c.img){ var im=el("img"); im.src=c.img; im.alt=""; im.loading="lazy"; thumb.appendChild(im); thumb.classList.add("photo") }
-      var big=el("div","big"), wm=document.createElement("img"); wm.src="assets/word-"+c.big.toLowerCase()+".png"; wm.alt=c.big; big.appendChild(wm); thumb.appendChild(big);
+      var big=el("div","big"), wm=document.createElement("img"); wm.src="assets/word2-"+c.big.toLowerCase()+".png"; wm.alt=c.big; big.appendChild(wm); thumb.appendChild(big);
       var num=el("div","count"); num.appendChild(document.createTextNode(String(n)));
       num.appendChild(el("small",null," / "+c.min));
       num.setAttribute("aria-label","신청 "+n+"명, 최소 "+c.min+"명");
