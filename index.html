@@ -6,6 +6,20 @@
 <title>RUPPELL 반 신청</title>
 <meta name="description" content="국가대표 출신 코치의 BMX 정규 클래스. 밸런스바이크부터 엘리트까지 연령·레벨별 반 운영.">
 <meta name="theme-color" content="#05070d">
+<link rel="canonical" href="https://jihobmx-hub.github.io/ruppell/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RUPPELL BMX TEAM">
+<meta property="og:url" content="https://jihobmx-hub.github.io/ruppell/">
+<meta property="og:title" content="국가대표 출신 코치의 BMX 정규 클래스 | RUPPELL">
+<meta property="og:description" content="밸런스바이크부터 엘리트까지, 연령·레벨별 5개 반. 국가대표 출신 헤드 코치가 직접 가르칩니다.">
+<meta property="og:image" content="https://jihobmx-hub.github.io/ruppell/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap">
@@ -866,6 +880,8 @@ var API_URL = "https://script.google.com/macros/s/AKfycbyAHc_ZuLV9lMXSAKRLZ6i7nq
 <script>
 // ▼ 측정(3회차 GA4 실습 때 채워요). 비어 있으면 아무것도 보내지 않아요.
 var GA4_ID = "G-MGLSE6452B";
+// 감독님 기기 제외: 주소 뒤에 ?owner=on 을 붙여 한 번 열면 그 기기는 통계에서 빠져요 (?owner=off 로 해제)
+try{ var ow=new URLSearchParams(location.search).get("owner"); if(ow==="on") localStorage.setItem("ruppell-owner","1"); if(ow==="off") localStorage.removeItem("ruppell-owner"); if(localStorage.getItem("ruppell-owner")==="1") GA4_ID=""; }catch(e){}
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 if (GA4_ID){ var g=document.createElement("script"); g.async=true; g.src="https://www.googletagmanager.com/gtag/js?id="+GA4_ID; document.head.appendChild(g); gtag("js", new Date()); gtag("config", GA4_ID); }
