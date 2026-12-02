@@ -1,0 +1,88 @@
+' 08 묶음·매일 코칭으로 이어 가기 (두 번째 결제): 막힘 넘기 길로 설명해 다음 결제로 잇는 흐름 (올릴 때 차감은 미정)
+' 리뷰 반영: 1건 손님 05 → 08 들어옴·30일 셈 시작(피오), 기간 상품 끝날(데브-백), 결제 실패 갈래·장부(가디언·데브-백)
+' 리뷰 반영: 먼저 권하는 안내는 광고성 동의 확인(인사이트), 만 19세 미만 결제 보호자 확인(인사이트)
+' 리뷰 반영: 쉼 뒤 돌아오는 길 04·07(도그냥), 쉼과 해지 구분 → 흐름 10(피오), 넘은 하나들은 진도 칸에서(마법사)
+@startuml
+!theme mono
+title 08 묶음·매일 코칭으로 이어 가기 (두 번째 결제)
+
+actor "손님\n(또는 보호자)" as Guest
+actor "코치\n(이지호)" as Coach
+box "지금: 손으로 돌리는 방식"
+  participant "(E)카카오톡 1:1" as Kakao
+  participant "(E)결제 수단\n(미정)" as Pay
+  participant "(E)구글 시트: 신청 탭" as Sheet
+  participant "(E)구글 시트: 건수 장부 탭" as Ledger
+  participant "(E)구글 시트: 동의 탭" as Consent
+end box
+box "나중: 앱으로 만들 때 (제안)"
+  participant "결제·건수" as SvcPay
+  participant "막힘 넘기 길" as SvcPath
+end box
+
+== 지금: 손으로 돌리는 방식 ==
+note over Ledger
+  [이벤트] 남은 건수 0이 됨 (1건 손님은 흐름 05 끝에서 바로) / 기간 상품 끝날 지남
+  [정책/규칙] 묶음 쓸 기간: 3건 1개월, 5건 2개월 (사이트 안내 그대로). 기간 지난 건수 처리는 [미정: 환불 기준]
+end note
+alt 손님이 먼저 물음
+  note over Kakao : [정책/규칙] 물었을 때 답하는 안내는 괜찮음
+else 코치가 먼저 권함
+  Coach -> Consent : 마지막 줄이 "새 상품·할인 안내 받음"인지 확인 (법 기준 확인 필요)
+  note over Kakao : [정책/규칙] 광고성 안내 동의가 없으면 "이어 가려면 말씀 주세요" 한 줄까지만
+end
+Coach -> Kakao : [커맨드] 이어 갈 방법 안내\n[데이터] 지금까지 넘은 하나들(진도 칸), 남은 막힘, 상품
+note over Kakao
+  [정책/규칙] 묶음·1개월 매일 코칭은 "막힘 하나를 넘을 때까지 이어 봄"으로 설명
+  [정책/규칙] "3건이면 넘는다", "4주면 성공" 같은 결과 약속 없음
+  [정책/규칙] 이 안내는 1:1 카톡 안에서만, 사이트에 회차제를 쓰지 않음
+end note
+Kakao --> Guest : 이어 갈 방법 안내
+alt 이어 감
+  Guest -> Kakao : [커맨드] 다음 상품 고르기
+  note over Guest : [이벤트] 다음 상품 골라짐
+  alt 1건 손님이 묶음으로 올릴 때 [미정: 대표 결정 대기 결정 2]
+    note over Coach : 낸 값을 빼 줌 (얼마·언제까지는 대표가 정함)
+  else
+    note over Coach : 빼 주지 않음 (미리 사실대로 알림)
+  end
+  opt 결제하는 사람이 만 19세 미만
+    note over Coach : [정책/규칙] 보호자 동의를 확인한 뒤 결제 안내 (법 기준 확인 필요)
+  end
+  Guest -> Pay : [커맨드] 결제하기 (결제 방법 미정, 흐름 03과 같음)
+  alt 결제 확인됨
+    Pay --> Coach : 결제 확인
+    note over Coach : [이벤트] 두 번째 결제 확인됨
+    Coach -> Ledger : [커맨드] 결제 한 줄 쌓기\n[데이터] 날짜, 손님 번호, 상품, 결제 금액, +건수 또는 시작일·끝날
+    note over Ledger : [이벤트] 건수 장부에 결제 적힘 (남은 건수 다시 생김)
+    Coach -> Kakao : [커맨드] 지금 숙제 그대로 이어 보내기 (흐름 07)
+  else 결제가 안 되거나 기한을 넘김
+    Coach -> Kakao : [커맨드] 흐름 03과 같은 다시 안내, 기한을 넘기면 상태 "멈춤"
+  end
+else 지금은 쉼 (비시즌 등)
+  Guest -> Kakao : [커맨드] 쉬겠다고 알림
+  Coach -> Kakao : [커맨드] 지금 숙제와 다시 올 때 보낼 장면 한 줄 남기기
+  Coach -> Sheet : [커맨드] 상태를 "쉼"으로 바꿈 (남은 건수는 그대로)
+  note over Guest : [이벤트] 쉬는 동안 할 것 받음 (감정 저점 대응: 다시 돌아올 길)
+  note over Coach : [정책/규칙] 다시 연락은 손님이 원할 때만, 광고성 연락은 따로 동의
+  opt 돌아옴
+    alt 같은 숙제를 이어 감
+      Guest -> Kakao : [커맨드] 확인 영상 보내기 (흐름 07)
+    else 새로 찍음
+      Guest -> Kakao : [커맨드] 새 영상 보내기 (흐름 04)
+    end
+  end
+else 그만둠 (남은 건수·기간을 정리)
+  Coach -> Kakao : [커맨드] 환불·해지 흐름으로 (흐름 10)
+end
+
+== 나중: 앱으로 만들 때 (제안) ==
+SvcPath -> SvcPay : [이벤트] 남은 건수 0 됨 / 기간 끝남
+SvcPay -> Guest : [커맨드] 이어 갈 상품 보여 주기 (광고성 동의 확인 뒤)
+Guest -> SvcPay : [커맨드] 결제
+note over SvcPay
+  [이벤트] 두 번째 결제 완료됨
+  [정책/규칙] 올릴 때 차감 규칙은 대표 결정 뒤 넣음 [미정]
+end note
+
+@enduml

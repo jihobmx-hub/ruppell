@@ -1,0 +1,112 @@
+<svg width="960" height="660" viewBox="0 0 960 660" xmlns="http://www.w3.org/2000/svg" font-family="'Malgun Gothic', 'Noto Sans KR', sans-serif">
+  <rect width="960" height="660" fill="#fafafa"/>
+
+  <!-- 제목 -->
+  <text x="40" y="34" font-size="20" font-weight="bold" fill="#222">루펠 온라인 코칭 솔루션 우선순위 (팀원 9명 투표)</text>
+  <text x="40" y="56" font-size="12" fill="#666">[주의] 가상 근거 기반 · 작성 피오 · 2026-12-02 · 점 위치 = 받은 표 수 (B 27표 / F 27표)</text>
+
+  <!-- 네 칸 (그림 영역 x 100 ~ 560, y 80 ~ 540, 가운데 선 4.5표) -->
+  <rect x="100" y="80" width="230" height="230" fill="#fde2c8"/>
+  <rect x="330" y="80" width="230" height="230" fill="#cdeccf"/>
+  <rect x="100" y="310" width="230" height="230" fill="#e6e6e6"/>
+  <rect x="330" y="310" width="230" height="230" fill="#d3e4f7"/>
+
+  <text x="215" y="182" text-anchor="middle" font-size="15" font-weight="bold" fill="#8a4a12">크게 준비할 것</text>
+  <text x="215" y="200" text-anchor="middle" font-size="11" fill="#8a4a12">Big Bets · 2순위</text>
+  <text x="445" y="182" text-anchor="middle" font-size="15" font-weight="bold" fill="#1f6b2a">바로 할 것</text>
+  <text x="445" y="200" text-anchor="middle" font-size="11" fill="#1f6b2a">No Brainers · 1순위</text>
+  <text x="215" y="400" text-anchor="middle" font-size="15" font-weight="bold" fill="#555">미룰 것</text>
+  <text x="215" y="418" text-anchor="middle" font-size="11" fill="#555">Unwise · 4순위</text>
+  <text x="445" y="400" text-anchor="middle" font-size="15" font-weight="bold" fill="#1d4f86">작게 해 볼 것</text>
+  <text x="445" y="418" text-anchor="middle" font-size="11" fill="#1d4f86">Utilities · 3순위</text>
+
+  <!-- 가운데 선 -->
+  <line x1="330" y1="80" x2="330" y2="540" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+  <line x1="100" y1="310" x2="560" y2="310" stroke="#999" stroke-width="1" stroke-dasharray="5,4"/>
+
+  <!-- 축 -->
+  <line x1="100" y1="540" x2="570" y2="540" stroke="#333" stroke-width="2"/>
+  <line x1="100" y1="540" x2="100" y2="70" stroke="#333" stroke-width="2"/>
+  <text x="330" y="590" text-anchor="middle" font-size="14" font-weight="bold" fill="#222">실현 가능성 (F표) 낮음 → 높음</text>
+  <text x="50" y="310" text-anchor="middle" font-size="14" font-weight="bold" fill="#222"
+        transform="rotate(-90, 50, 310)">비즈니스 영향도 (B표) 낮음 → 높음</text>
+
+  <!-- 눈금 (1표 = 46px, 0표 중심 x 123 / y 517) -->
+  <g font-size="11" fill="#555" text-anchor="middle">
+    <text x="123" y="558">0</text>
+    <text x="261" y="558">3</text>
+    <text x="399" y="558">6</text>
+    <text x="537" y="558">9</text>
+  </g>
+  <g font-size="11" fill="#555" text-anchor="end">
+    <text x="92" y="521">0</text>
+    <text x="92" y="383">3</text>
+    <text x="92" y="245">6</text>
+    <text x="92" y="107">9</text>
+  </g>
+  <text x="335" y="574" font-size="10" fill="#777">가운데 선 4.5표 (9명 중 절반)</text>
+
+  <!-- 점: 진한 테두리 = 핵심 솔루션으로 고른 후보 -->
+  <!-- 1번 B9 F7 -->
+  <circle cx="445" cy="103" r="15" fill="#2e7d32" stroke="#111" stroke-width="3"/>
+  <text x="445" y="108" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">1</text>
+  <!-- 7번 B9 F0 -->
+  <circle cx="123" cy="103" r="15" fill="#d9822b" stroke="#111" stroke-width="3"/>
+  <text x="123" y="108" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">7</text>
+  <!-- 9번 B4 F0 -->
+  <circle cx="123" cy="333" r="13" fill="#888"/>
+  <text x="123" y="338" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">9</text>
+  <!-- 2번 B3 F0 -->
+  <circle cx="123" cy="379" r="13" fill="#888"/>
+  <text x="123" y="384" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">2</text>
+  <!-- 3번·8번 B1 F0 (겹쳐서 옆으로 비켜 그림) -->
+  <circle cx="123" cy="471" r="13" fill="#888"/>
+  <text x="123" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">3</text>
+  <circle cx="153" cy="471" r="13" fill="#888"/>
+  <text x="153" y="476" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">8</text>
+  <!-- 0표 후보 10 ~ 17 -->
+  <circle cx="123" cy="517" r="13" fill="#bbb"/>
+  <text x="123" y="521" text-anchor="middle" font-size="9" font-weight="bold" fill="#333">0표</text>
+  <text x="142" y="521" font-size="11" fill="#555">10 ~ 17</text>
+  <!-- 6번 B0 F3 -->
+  <circle cx="261" cy="517" r="13" fill="#888"/>
+  <text x="261" y="522" text-anchor="middle" font-size="12" font-weight="bold" fill="#fff">6</text>
+  <!-- 4번 B0 F8 -->
+  <circle cx="491" cy="517" r="15" fill="#2f6db5" stroke="#111" stroke-width="3"/>
+  <text x="491" y="522" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">4</text>
+  <!-- 5번 B0 F9 -->
+  <circle cx="537" cy="517" r="15" fill="#2f6db5" stroke="#111" stroke-width="3"/>
+  <text x="537" y="522" text-anchor="middle" font-size="13" font-weight="bold" fill="#fff">5</text>
+  <!-- 4·5 묶음 표시 -->
+  <rect x="470" y="496" width="88" height="42" rx="10" fill="none" stroke="#1d4f86" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="514" y="490" text-anchor="middle" font-size="10" fill="#1d4f86">핵심 3으로 묶음</text>
+
+  <!-- 범례 -->
+  <rect x="600" y="80" width="330" height="460" fill="#fff" stroke="#ccc"/>
+  <text x="615" y="104" font-size="14" font-weight="bold" fill="#222">후보 번호 · 이름 (B표 / F표)</text>
+  <g font-size="12" fill="#222">
+    <text x="615" y="132" font-weight="bold">1  "이것 하나" 답장 카드 (9 / 7) ★핵심 1</text>
+    <text x="615" y="154" font-weight="bold">7  막힘 넘기 길 (9 / 0) ★핵심 2</text>
+    <text x="615" y="176" font-weight="bold">4  찍는 법 한 장 (0 / 8) ★핵심 3</text>
+    <text x="615" y="198" font-weight="bold">5  보내기 전 3칸 질문 (0 / 9) ★핵심 3</text>
+    <text x="615" y="226">9  코치 본인 영상 견본 (4 / 0)</text>
+    <text x="615" y="248">2  내 막힘 기록장 (3 / 0)</text>
+    <text x="615" y="270">6  영상 접수 확인 + 답장 꼬리표 (0 / 3)</text>
+    <text x="615" y="292">3  기술 사다리 (1 / 0)</text>
+    <text x="615" y="314">8  나란히 보여 주는 답 영상 (1 / 0)</text>
+  </g>
+  <g font-size="11" fill="#666">
+    <text x="615" y="342">0표: 10 귀 속 코치 · 11 넘은 날 내는 값</text>
+    <text x="615" y="360">12 동호회 함께 받기 · 13 1차 정리 + 최종 결정</text>
+    <text x="615" y="378">14 코치 눈 복제기 · 15 5초 자동 저장 카메라</text>
+    <text x="615" y="396">16 무인 촬영 스팟 · 17 다시 봐 주기 약속</text>
+  </g>
+  <line x1="615" y1="414" x2="915" y2="414" stroke="#ddd"/>
+  <g font-size="11" fill="#444">
+    <text x="615" y="436">진한 테두리 점 = 핵심 솔루션으로 고른 후보</text>
+    <text x="615" y="456">5표 이상 = 높음 (9명 중 절반 넘음)</text>
+    <text x="615" y="476">7번 F 0표: 가격·확인 영상 값이 대표 결정 전</text>
+    <text x="615" y="496">4·5번: 1번이 돌아가기 위한 앞 단계 조건</text>
+    <text x="615" y="516">근거는 모두 가상 (실제 라이더 확인 전)</text>
+  </g>
+</svg>

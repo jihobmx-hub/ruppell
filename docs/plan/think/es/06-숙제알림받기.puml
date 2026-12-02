@@ -1,0 +1,73 @@
+' 06 숙제 알림 받기 (핵심 2 일부): 타는 날 전날 "내일은 이것 하나만" 알림을 수신 동의한 손님만 받는 흐름 (할지 미정)
+' 리뷰 반영: 동의 탭 마지막 줄 확인(데브-백), 메일 주소 받기·보내는 사람 이름(데브-프론트)
+' 리뷰 반영: 메일 갈래에 정해진 시각 자동 보내기 제안·AI로 새 글 만들지 않음(마법사·파이프), 보낸 날·실패(파이프)
+' 리뷰 반영: 거둔 뒤 예약 알림 끄기(가디언), 숙제 알림은 서비스 안내로 광고성 안내와 나눔(인사이트)
+@startuml
+!theme mono
+title 06 숙제 알림 받기 (핵심 2 일부)
+
+actor "손님\n(또는 보호자)" as Guest
+actor "코치\n(이지호)" as Coach
+box "지금: 손으로 돌리는 방식"
+  participant "(E)구글 시트: 신청 탭" as Sheet
+  participant "(E)구글 시트: 동의 탭" as Consent
+  participant "(E)메일" as Mail
+  participant "(E)카카오톡 1:1" as Kakao
+end box
+box "나중: 앱으로 만들 때 (제안)"
+  participant "알림" as SvcNotice
+  participant "손님·동의 관리" as SvcMember
+end box
+
+== 지금: 손으로 돌리는 방식 ==
+alt 숙제 알림을 할지 [미정: 대표 결정 대기 결정 3]
+  Guest -> Kakao : [커맨드] 타는 날 알려 주기 (예: 토요일)
+  Coach -> Sheet : [커맨드] 타는 날 적기
+  Coach -> Consent : 마지막 줄이 "숙제 알림 받음"인지 확인 (동의는 흐름 09)
+  note over Consent
+    [정책/규칙] 숙제 알림은 산 코칭에 딸린 서비스 안내. 새 상품·할인 안내(광고성)와 따로 동의
+    [정책/규칙] 밤 9시 ~ 아침 8시 보내지 않음
+  end note
+  alt 수신 동의함
+    alt 보내는 길 [미정: 메일(무료) / 문자·카톡(건당 비용)]
+      Coach -> Kakao : [커맨드] 메일 주소 받기 (09 알림 수신 동의 때 함께)
+      Coach -> Mail : [커맨드] 전날 저녁 알림 보내기\n[데이터] 제목 "내일은 이것 하나만: ___", 보내는 사람 "루펠"
+      opt 자동 보내기 (제안, 코치가 미리 켠 손님만)
+        Sheet -> Mail : [커맨드] 정해진 저녁 시각에 "지금 숙제" 칸을 그대로 옮겨 보냄
+        note over Sheet : [정책/규칙] 글은 코치가 쓴 숙제 칸 그대로. AI로 새 글 만들지 않음
+      end
+      Mail --> Guest : 숙제 알림
+    else
+      Coach -> Kakao : [커맨드] 전날 저녁 알림 보내기
+      Kakao --> Guest : 숙제 알림
+    end
+    alt 보냄
+      Coach -> Sheet : [커맨드] 알림 보낸 날 적기
+      note over Guest : [이벤트] 숙제 알림 받음
+    else 메일 주소 틀림 등으로 못 감
+      note over Sheet : [이벤트] 알림 보내기 실패함 (실패 칸에 적음)
+      Coach -> Kakao : [커맨드] 메일 주소 확인 연락
+    end
+  else 수신 동의 안 함
+    note over Coach : [이벤트] 알림 건너뜀 (손님이 답장 카드를 다시 보면 됨)
+  end
+  opt 손님이 알림을 그만 받고 싶어 함
+    Guest -> Kakao : [커맨드] 알림 그만 받기
+    Coach -> Consent : [커맨드] "숙제 알림 거둠" 한 줄 쌓기
+    Coach -> Sheet : [커맨드] 자동 보내기 끄기 (예약해 둔 알림도 끔)
+    note over Consent : [이벤트] 알림 수신 동의 거둬짐
+  end
+else 알림을 하지 않음
+  note over Guest : 답장 카드의 "이것 하나"를 스스로 다시 봄
+end
+
+== 나중: 앱으로 만들 때 (제안) ==
+SvcNotice -> SvcMember : 수신 동의·야간 여부 확인
+SvcMember --> SvcNotice : 보내도 됨 / 안 됨
+SvcNotice -> Guest : [커맨드] 타는 날 전날 알림 (바깥 발송 도구에 예약으로 맡김)
+note over SvcNotice
+  [이벤트] 숙제 알림 보냄 / 건너뜀 / 보내기 실패함
+  [정책/규칙] 밤 9시 ~ 아침 8시 막음, 광고성 글은 따로 동의
+end note
+
+@enduml
