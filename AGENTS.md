@@ -333,4 +333,4 @@ status
 - create: Done
 ### plan
 - 진행 모드: 단계별 승인
-- 마지막 완료 Phase/Step: Phase 4/Step 2 (발표자료 스크립트 14장 완료, 2026-12-02). 4단계(비즈니스 모델) 끝. 다음: Phase 5 제품 설계 (이벤트 스토밍)
+- 마지막 완료 Phase/Step: Phase 5/Step 1 (이벤트 스토밍 초안·팀 리뷰 47건·반영 완료, 흐름 10개, 2026-12-02). 다음: Phase 5/Step 2 PRD
