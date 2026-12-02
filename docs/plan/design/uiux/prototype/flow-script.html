@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>루펠 온라인 코칭 - 사용자 흐름</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<style>
+  :root{
+    --blue:#1F4FFF; --sky:#A2CAFC; --ice:#D9EBFD; --white:#f4f8ff;
+    --muted:#8fa6cc; --go:#5fe3a1; --warn:#ffd166; --danger:#ff9a8f;
+    --ink:#05070d; --ink-2:#0a0f1c; --card:#0A1228; --line:#1c2a4a; --line-2:#2A4A8A; --input-line:#5a7bbf;
+    --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    --font-en:"Saira","Noto Sans KR",system-ui,sans-serif;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink);color:var(--ice);font-family:var(--font);font-size:16px;line-height:1.6;word-break:keep-all;overflow-wrap:break-word}
+  body{min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* 머리 */
+  .top{border-bottom:1px solid var(--line);background:var(--ink-2)}
+  .top-in{display:flex;align-items:center;gap:14px;padding:12px 20px;flex-wrap:wrap}
+  .top img{height:22px;width:auto;display:block}
+  .top h1{font-size:18px;font-weight:900;color:var(--white);line-height:1.3}
+  .top .en{font-family:var(--font-en);font-style:italic;font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--sky)}
+  .top .problem{margin-left:auto;font-size:14px;color:var(--muted)}
+  .top .problem b{color:var(--ice);font-weight:700}
+
+  /* 흐름 탭 */
+  .flow-tabs{display:flex;gap:6px;padding:10px 20px;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}
+  .flow-tab{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--input-line);background:transparent;color:var(--ice);font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .flow-tab .who{font-size:12px;font-weight:800;color:var(--sky)}
+  .flow-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .flow-tab[aria-selected="true"] .who{color:#fff}
+
+  /* 3단 */
+  .layout{flex:1;display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:0;min-height:0}
+  .step-list{border-right:1px solid var(--line);padding:20px 16px;background:var(--ink-2)}
+  .step-list h2{font-size:13px;font-family:var(--font-en);font-style:italic;letter-spacing:.12em;color:var(--sky);margin-bottom:10px}
+  .progress{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-bottom:6px}
+  .progress span{display:block;height:100%;width:0;background:var(--go);transition:width .3s var(--ease)}
+  .progress-txt{font-size:13px;color:var(--muted);margin-bottom:14px}
+  .steps{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .steps button{width:100%;text-align:left;min-height:48px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ice);font-size:14px;display:flex;align-items:center;gap:10px;line-height:1.35}
+  .steps .no{flex:0 0 26px;height:26px;border-radius:50%;border:2px solid var(--input-line);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--sky)}
+  .steps li.visited .no{background:var(--go);border-color:var(--go);color:var(--ink)}
+  .steps li.visited .no::before{content:"✓"}
+  .steps li.visited .no span{display:none}
+  .steps li.current button{border-color:var(--sky);background:#0f1b3a;color:var(--white);font-weight:700}
+  .steps-wrap summary{display:none}
+
+  .phone-area{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px;gap:14px;min-width:0}
+  .phone-frame{position:relative;height:min(700px,calc(100vh - 230px));min-height:420px;width:auto;max-width:100%;aspect-ratio:399/836;border-radius:42px;padding:12px;background:#111827;border:2px solid var(--line-2);box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 0 0 2px #000}
+  .phone-frame::before{content:"";position:absolute;top:3px;left:50%;transform:translateX(-50%);width:64px;height:5px;border-radius:999px;background:#000;z-index:2}
+  .screen{width:100%;height:100%;border-radius:30px;overflow:hidden;background:var(--ink)}
+  .screen img{width:100%;height:100%;object-fit:contain;object-position:top;display:block;transition:opacity .25s var(--ease)}
+  .pager{display:flex;align-items:center;gap:12px}
+  .pager button{min-width:48px;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--input-line);background:transparent;color:var(--white);font-size:15px;font-weight:800}
+  .pager button.next{background:var(--blue);border-color:var(--blue)}
+  .pager button:disabled{opacity:.4;cursor:default}
+  .pager .count{font-family:var(--font-en);font-style:italic;font-weight:700;color:var(--sky);min-width:56px;text-align:center}
+  .hint{font-size:13px;color:var(--muted)}
+
+  .narration{border-left:1px solid var(--line);padding:24px 20px;background:var(--ink-2);display:flex;flex-direction:column;gap:16px}
+  .narration .tag{font-family:var(--font-en);font-style:italic;font-weight:700;font-size:12px;letter-spacing:.12em;color:var(--sky)}
+  .narration h2{font-size:22px;font-weight:900;color:var(--white);line-height:1.3}
+  .box{border:1px solid var(--line-2);border-radius:10px;background:var(--card);padding:12px 14px}
+  .box h3{font-size:13px;font-weight:800;color:var(--sky);margin-bottom:4px}
+  .box p{font-size:15px;color:var(--ice);line-height:1.6}
+  .box.problem{border-left:4px solid var(--danger)}
+  .box.link p{font-size:14px;color:var(--muted)}
+  .flow-goal{font-size:14px;color:var(--muted)}
+  .flow-goal b{color:var(--go)}
+
+  .foot{border-top:1px solid var(--line);padding:10px 20px;font-size:13px;color:var(--muted);background:var(--ink-2)}
+  .foot b{color:var(--warn);font-weight:700}
+
+  /* 태블릿: 2단 (휴대폰 + 설명), 단계 목록은 접음 */
+  @media (max-width:1024px){
+    .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"list list" "phone nar"}
+    .step-list{grid-area:list;border-right:0;border-bottom:1px solid var(--line);padding:12px 16px}
+    .phone-area{grid-area:phone}
+    .narration{grid-area:nar;border-left:1px solid var(--line)}
+    .steps-wrap summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font-weight:800;color:var(--white);list-style:none}
+    .steps-wrap summary::-webkit-details-marker{display:none}
+    .steps-wrap summary::after{content:"▾";color:var(--sky);margin-left:auto}
+    .steps-wrap[open] summary::after{content:"▴"}
+    .step-list h2{display:none}
+    .steps{margin-top:8px}
+    .top .problem{margin-left:0;width:100%}
+  }
+  /* 휴대폰: 1단 */
+  @media (max-width:767px){
+    .top-in{padding:10px 16px}
+    .flow-tabs{padding:8px 16px}
+    .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"list" "phone" "nar"}
+    .step-list{padding:8px 16px}
+    .narration{border-left:0;border-top:1px solid var(--line);padding:20px 16px}
+    .phone-area{padding:16px}
+    .phone-frame{height:auto;min-height:0;width:min(300px,100%);border-radius:36px;padding:10px}
+    .screen{border-radius:26px}
+    .hint{display:none}
+    .foot{padding:10px 16px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <img src="assets/logo.png" alt="RUPPELL">
+    <div>
+      <div class="en">USER FLOW · PROTOTYPE</div>
+      <h1>루펠 온라인 코칭 사용자 흐름</h1>
+    </div>
+    <p class="problem">풀려는 문제: <b>무엇부터 고칠지 몰라 같은 연습만 반복함</b></p>
+  </div>
+  <nav class="flow-tabs" role="tablist" aria-label="흐름 고르기" id="tabs"></nav>
+</header>
+
+<div class="layout">
+  <aside class="step-list" aria-label="단계 목록">
+    <details class="steps-wrap" id="steps-wrap" open>
+      <summary id="steps-sum">단계 목록</summary>
+      <h2>STEPS</h2>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+      <p class="progress-txt" id="prog-txt"></p>
+      <ol class="steps" id="steps"></ol>
+    </details>
+  </aside>
+
+  <main class="phone-area" id="main">
+    <div class="phone-frame">
+      <div class="screen"><img id="shot" src="" alt=""></div>
+    </div>
+    <div class="pager">
+      <button type="button" id="prev" aria-label="이전 단계">← 이전</button>
+      <span class="count" id="count" aria-live="polite"></span>
+      <button type="button" class="next" id="next" aria-label="다음 단계">다음 →</button>
+    </div>
+    <p class="hint">자판 ← → 로도 넘김</p>
+  </main>
+
+  <aside class="narration" aria-live="polite">
+    <div>
+      <div class="tag" id="n-tag"></div>
+      <h2 id="n-title"></h2>
+    </div>
+    <div class="box"><h3>하는 일</h3><p id="n-action"></p></div>
+    <div class="box"><h3>이 화면이 하는 일</h3><p id="n-text"></p></div>
+    <div class="box problem" id="n-prob-box"><h3>이 흐름이 푸는 문제</h3><p id="n-prob"></p></div>
+    <div class="box link"><h3>화면 연결 (테스트결과.md 3장)</h3><p id="n-link"></p></div>
+  </aside>
+</div>
+
+<footer class="foot">
+  <b>근거 안내</b> 문제·해결은 가상 조사와 가상 인터뷰 5명으로 세운 가설임. 실제 손님 0명. 화면 속 이름·번호·날짜·건수는 모두 예시.
+</footer>
+
+<script>
+  var S = "screenshots/";
+  var flows = [
+    {
+      name: "처음 보고 신청", who: "손님",
+      problem: "막혀도 돈 내고 배워야겠다는 생각을 못 함",
+      link: "S1 가격 카드 → S2 (상품 골라짐) → 신청서 보내기 → S3",
+      steps: [
+        { image: "02-첫화면.png", title: "첫 화면", action: "인스타·강습장에서 들어옴", narration: "누가 코칭하는지, 무엇을 해 주는지, 얼마인지 첫 화면에서 바로 봄." },
+        { image: "03-첫화면-가격.png", title: "가격 4개", action: "상품 하나를 골라 '이 상품으로 신청'을 누름", narration: "사이트 값 그대로 18,000 / 45,000 / 69,000 / 149,000원. 1건부터 살 수 있음." },
+        { image: "04-신청서.png", title: "신청서", action: "이름·번호·종목·경력을 적음", narration: "1분 안에 끝나는 칸만 둠. 결제는 신청 뒤 따로 안내." },
+        { image: "05-신청서-고른상품.png", title: "고른 상품", action: "상품 칸을 확인함", narration: "가격 카드에서 고른 상품이 이미 체크되어 있음. 다시 고를 필요 없음." },
+        { image: "07-접수완료.png", title: "접수 완료", action: "신청서를 보냄", narration: "연락이 어디로, 누구 이름으로 오는지 먼저 알려 줌. 연락을 기다리며 불안하지 않게 함." }
+      ]
+    },
+    {
+      name: "빈칸 고치기", who: "손님",
+      problem: "칸을 빠뜨리면 신청이 안 된 줄도 모르고 떠남",
+      link: "S2 신청서 보내기 (빈칸) → 고칠 칸 안내 → 다시 보내기 → S3",
+      steps: [
+        { image: "04-신청서.png", title: "신청서", action: "칸 몇 개를 비운 채 보내기를 누름", narration: "빈칸이 있으면 저장하지 않음." },
+        { image: "06-신청서-고칠칸.png", title: "고칠 칸 안내", action: "빨간 안내를 보고 칸을 채움", narration: "칸마다 무엇이 빠졌는지 적고, 첫 빈칸으로 데려감. 이미 쓴 글은 지우지 않음." },
+        { image: "07-접수완료.png", title: "접수 완료", action: "다시 보냄", narration: "다 채우면 접수 완료 화면으로 넘어감." }
+      ]
+    },
+    {
+      name: "결제 전까지", who: "손님",
+      problem: "무엇부터 고칠지 몰라 같은 연습만 반복함",
+      link: "카톡 첫 연락 → K1 → K3 → K4 (목차 이전·다음 순서, 설계서 3-1). K4에서 K1 카드 ① 보기",
+      steps: [
+        { image: "08-준비한장.png", title: "준비 한 장", action: "카톡으로 받은 카드 3장을 봄", narration: "어떻게 찍어야 코칭에 쓸 수 있는지 그림으로 먼저 알려 줌. 다시 찍는 일을 줄임." },
+        { image: "09-준비한장-3칸질문.png", title: "3칸 질문", action: "막힌 기술 / 몇 달째 / 들은 조언에 답함", narration: "엇갈린 조언을 코치가 미리 앎. 답장에서 '이것 하나'를 고르는 재료가 됨." },
+        { image: "10-결제전알릴것.png", title: "결제 전 알릴 것", action: "값·건수·쓸 기간을 확인함", narration: "결제 전에 조건을 한 장으로 다 보여 줌. 정해지지 않은 것은 [미정]으로 남겨 둠." },
+        { image: "11-계약내용.png", title: "계약 내용", action: "결제함", narration: "결제 확인 뒤 계약 내용 한 장과 '영상 보내도 됨'을 함께 받음." }
+      ]
+    },
+    {
+      name: "답장 받기", who: "손님",
+      problem: "무엇부터 고칠지 몰라 같은 연습만 반복함",
+      link: "K4 → 영상 보냄 → K2 답장 카드 → K5 한 장 정리 (K5 ↔ G2 장부 탭 같은 숫자)",
+      steps: [
+        { image: "11-계약내용.png", title: "계약 내용", action: "영상을 카톡으로 보냄", narration: "보낸 영상 1건이 장부에서 빠짐. 카드 번호가 붙음." },
+        { image: "13-답장카드.png", title: "답장 카드", action: "답장 카드를 엶", narration: "맨 위에 '지금은 이것 하나'. 왜 이것부터인지, 연습 방법, 됐다고 볼 기준이 이어짐. 문장은 예시." },
+        { image: "17-한장정리.png", title: "한 장 정리", action: "숙제와 통과 기준을 확인함", narration: "남은 건수, 지금 숙제, 통과 기준을 한 장에 모음. 다음 영상은 이 기준으로 찍음." }
+      ]
+    },
+    {
+      name: "안전 갈래", who: "손님",
+      problem: "다친 뒤 겁이 나서 기술을 끝까지 못 함",
+      link: "K2 답장 카드 화면 안 갈래 버튼: K2-a · K2-b · K2-c (설계서 3-1 갈래)",
+      steps: [
+        { image: "13-답장카드.png", title: "답장 카드", action: "영상을 보냄", narration: "보통은 '이것 하나' 답장이 감. 영상에 따라 아래 갈래로 바뀜." },
+        { image: "14-병원확인먼저.png", title: "병원 확인 먼저", action: "아프다고 말하거나 다친 장면이 보임", narration: "코칭보다 병원 확인이 먼저. 다 나은 뒤 이어서 함." },
+        { image: "15-안전안내만.png", title: "안전 안내만", action: "보호 장비 없이 위험한 시도를 찍음", narration: "기술 코칭 대신 안전 안내만 보냄. 다시 찍을 조건을 한 줄로 알려 줌." },
+        { image: "16-아이카드.png", title: "아이 카드", action: "보호자가 아이 영상을 보냄", narration: "아이가 읽을 말로 '이것 하나'를 적음. 보호자가 할 일 한 줄을 함께 둠." }
+      ]
+    },
+    {
+      name: "환불·해지 근거", who: "손님 · 코치",
+      problem: "남은 건수를 두고 말이 엇갈림",
+      link: "K4(K6) '장부 탭에서 같은 숫자 보기' → G2, G2 'K6 장부 근거' → K4 화면",
+      steps: [
+        { image: "11-계약내용.png", title: "계약 내용", action: "그만두거나 쉬겠다고 함", narration: "처음 받은 계약 내용 한 장이 기준." },
+        { image: "12-장부근거.png", title: "장부 근거", action: "쓴 건수·남은 건수를 받음", narration: "결제 건수, 쓴 건수, 남은 건수를 같은 틀로 보여 줌. 환불 계산 근거가 됨." },
+        { image: "19-건수장부탭.png", title: "건수 장부 탭", action: "코치가 같은 숫자를 장부에서 확인함", narration: "손님 카드와 코치 장부의 숫자가 같아야 함. 고칠 때는 지우지 않고 '고침' 줄을 새로 쌓음." }
+      ]
+    },
+    {
+      name: "코치 시트", who: "코치",
+      problem: "신청·건수·동의를 기억에 의존하면 빠뜨림",
+      link: "G1 ~ G4 시트 탭 4개 서로 이동",
+      steps: [
+        { image: "18-신청탭.png", title: "신청 탭", action: "하루 한 번 새 신청을 봄", narration: "새 신청은 '대기'로 들어옴. 연락한 뒤 상태를 바꾸면 저장됨." },
+        { image: "19-건수장부탭.png", title: "건수 장부 탭", action: "결제·사용 줄을 쌓음", narration: "결제는 +, 쓴 영상은 -1. 손님별 합계가 남은 건수." },
+        { image: "20-동의탭.png", title: "동의 탭", action: "받은 동의를 적음", narration: "개인정보·영상 사용 동의를 언제 받았는지 남김. 거두면 지운 날도 적음." },
+        { image: "21-지표탭.png", title: "지표 탭", action: "주 1회 숫자를 봄", narration: "유료 손님 수, 두 번째 달 결제 비율 등 10개. 아직 값이 없으면 '아직 없음'으로 둠." }
+      ]
+    }
+  ];
+
+  var fi = 0, si = 0;
+  var visited = flows.map(function (f) { return f.steps.map(function () { return false; }); });
+  var $ = function (id) { return document.getElementById(id); };
+
+  function buildTabs() {
+    var nav = $("tabs");
+    flows.forEach(function (f, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "flow-tab"; b.setAttribute("role", "tab");
+      b.setAttribute("data-flow", i);
+      b.innerHTML = '<span class="who">' + f.who + '</span>' + f.name;
+      b.addEventListener("click", function () { go(i, 0); });
+      nav.appendChild(b);
+    });
+  }
+
+  function render() {
+    var f = flows[fi], st = f.steps[si];
+    visited[fi][si] = true;
+    var tabs = document.querySelectorAll(".flow-tab");
+    tabs.forEach(function (t, i) {
+      var on = i === fi;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      if (on && t.scrollIntoView) t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    });
+    var ol = $("steps"); ol.innerHTML = "";
+    f.steps.forEach(function (s, i) {
+      var li = document.createElement("li");
+      if (visited[fi][i]) li.classList.add("visited");
+      if (i === si) li.classList.add("current");
+      var b = document.createElement("button");
+      b.type = "button";
+      if (i === si) b.setAttribute("aria-current", "step");
+      b.innerHTML = '<span class="no"><span>' + (i + 1) + '</span></span>' + s.title;
+      b.addEventListener("click", function () { go(fi, i); });
+      li.appendChild(b); ol.appendChild(li);
+    });
+    var n = f.steps.length, seen = visited[fi].filter(Boolean).length;
+    $("bar").style.width = Math.round(seen / n * 100) + "%";
+    $("prog-txt").textContent = n + "단계 중 " + seen + "단계 봄";
+    $("steps-sum").textContent = "단계 " + (si + 1) + " / " + n + " · " + st.title;
+    var img = $("shot");
+    img.src = S + st.image; img.alt = st.title + " 화면 (예시 데이터)";
+    $("count").textContent = (si + 1) + " / " + n;
+    $("n-tag").textContent = "FLOW " + (fi + 1) + " · " + f.who + " · " + f.name;
+    $("n-title").textContent = (si + 1) + ". " + st.title;
+    $("n-action").textContent = st.action;
+    $("n-text").textContent = st.narration;
+    $("n-prob").textContent = f.problem;
+    $("n-link").textContent = f.link;
+    $("prev").disabled = fi === 0 && si === 0;
+    $("next").disabled = fi === flows.length - 1 && si === n - 1;
+    $("next").textContent = (si === n - 1 && fi < flows.length - 1) ? "다음 흐름 →" : "다음 →";
+  }
+
+  function go(f, s) { fi = f; si = s; render(); }
+  function next() {
+    if (si < flows[fi].steps.length - 1) go(fi, si + 1);
+    else if (fi < flows.length - 1) go(fi + 1, 0);
+  }
+  function prev() {
+    if (si > 0) go(fi, si - 1);
+    else if (fi > 0) go(fi - 1, flows[fi - 1].steps.length - 1);
+  }
+
+  $("next").addEventListener("click", next);
+  $("prev").addEventListener("click", prev);
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); next(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+  });
+  /* 휴대폰: 화면 밀어서 넘기기 */
+  var sx = null;
+  var screenEl = document.querySelector(".phone-frame");
+  screenEl.addEventListener("touchstart", function (e) { sx = e.touches[0].clientX; }, { passive: true });
+  screenEl.addEventListener("touchend", function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+  });
+  /* 좁은 화면에서는 단계 목록을 접어 둠 */
+  if (window.matchMedia && window.matchMedia("(max-width:1024px)").matches) $("steps-wrap").open = false;
+
+  buildTabs();
+  render();
+</script>
+</body>
+</html>
