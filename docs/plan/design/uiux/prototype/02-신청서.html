@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S2 신청서 | 루펠 온라인 코칭</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  .apply{padding-top:var(--spacing-xl);padding-bottom:var(--spacing-xxl)}
+  .aside{margin-bottom:var(--spacing-xl)}
+  .aside h1{font-size:var(--font-size-h2)}
+  .aside .mini{font-size:var(--font-size-caption);color:var(--color-text-secondary);margin-top:var(--spacing-s)}
+  .block{padding-top:var(--spacing-xl);margin-top:var(--spacing-xl);border-top:1px solid var(--color-line)}
+  .block>h2{font-size:20px;margin-bottom:var(--spacing-m)}
+  .privacy{background:var(--color-bg-card);border:1px solid var(--color-line-2);border-radius:var(--radius-card);padding:var(--spacing-m);font-size:var(--font-size-body2)}
+  .privacy dt{color:var(--color-secondary);font-weight:700;margin-top:8px}
+  .privacy dt:first-child{margin-top:0}
+  .privacy dd{color:var(--color-text-body)}
+  #child-box[hidden],#age-box[hidden]{display:none}
+  .submit-row{margin-top:var(--spacing-xl)}
+  .submit-row .muted{margin-top:var(--spacing-s)}
+  .dots i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#fff;margin:0 2px;animation:dot 1s infinite}
+  .dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+  @keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
+  @media (min-width:640px){
+    .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-l)}
+  }
+  @media (min-width:860px){
+    .apply-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:96px;align-items:start}
+    .aside{position:sticky;top:120px}
+  }
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<app-header current="S2"></app-header>
+
+<main id="main" role="main" class="wrap apply">
+  <div class="apply-grid">
+    <div class="aside">
+      <p class="k">신청하기</p>
+      <h1>작성 1분,<br>확인 후 개별 연락</h1>
+      <p style="margin-top:var(--spacing-s)">결제는 신청 후 개별 안내</p>
+      <p class="mini">문의 · 전화 <a href="tel:01074858084">010-7485-8084</a> · Instagram <a href="https://www.instagram.com/ruppell_bmx_team/" target="_blank" rel="noopener">@ruppell_bmx_team</a></p>
+    </div>
+
+    <form id="apply-form" novalidate aria-describedby="form-help">
+      <p id="form-help" class="sr-only">별표 없는 칸 중 "선택"이라 적힌 칸만 비워도 됩니다.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="f-name">이름</label>
+          <input class="input" type="text" id="f-name" name="name" autocomplete="name" maxlength="20" placeholder="김루펠" aria-describedby="e-name">
+          <p class="err" id="e-name" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-phone">연락받을 휴대폰 번호</label>
+          <input class="input" type="tel" id="f-phone" name="phone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" aria-describedby="h-phone e-phone">
+          <p class="help" id="h-phone">카카오톡이 안 닿으면 이 번호로 문자를 드립니다.</p>
+          <p class="err" id="e-phone" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <fieldset class="field" id="target-set">
+        <legend>수강 대상</legend>
+        <div class="choices" role="radiogroup">
+          <label class="choice"><input type="radio" name="target" value="본인" checked><span>본인</span></label>
+          <label class="choice"><input type="radio" name="target" value="자녀"><span>자녀</span></label>
+        </div>
+        <p class="help">만 14세 미만은 보호자가 신청해 주세요.</p>
+      </fieldset>
+
+      <div id="child-box" class="row2" hidden>
+        <div class="field">
+          <label for="f-child">아이 이름</label>
+          <input class="input" type="text" id="f-child" name="childName" maxlength="20" aria-describedby="e-child">
+          <p class="err" id="e-child" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-childage">아이 만 나이</label>
+          <select class="input" id="f-childage" name="childAge" aria-describedby="e-childage"></select>
+          <p class="err" id="e-childage" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <fieldset class="field" id="age-box">
+        <legend>나이 구간 <span class="match">맞출 것</span></legend>
+        <div class="choices" role="radiogroup" aria-describedby="e-age">
+          <label class="choice"><input type="radio" name="ageBand" value="만 14세 미만"><span>만 14세 미만</span></label>
+          <label class="choice"><input type="radio" name="ageBand" value="만 14 ~ 18세"><span>만 14 ~ 18세</span></label>
+          <label class="choice"><input type="radio" name="ageBand" value="만 19세 이상"><span>만 19세 이상</span></label>
+        </div>
+        <p class="err" id="e-age" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="row2">
+        <div class="field">
+          <label for="f-sport">종목</label>
+          <select class="input" id="f-sport" name="sport" aria-describedby="e-sport"></select>
+          <p class="err" id="e-sport" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-exp">라이딩 경력</label>
+          <select class="input" id="f-exp" name="exp" aria-describedby="e-exp">
+            <option value="">경력을 골라 주세요</option>
+            <option>처음</option><option>6개월 미만</option><option>6개월 ~ 1년</option><option>1 ~ 3년</option><option>3년 이상</option>
+          </select>
+          <p class="err" id="e-exp" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <fieldset class="field" id="skills-set">
+        <legend>배우고 싶은 기술 <span class="opt">(복수 선택)</span></legend>
+        <div class="choices" id="skill-choices"></div>
+        <p class="err" id="e-skills" aria-live="polite"></p>
+      </fieldset>
+
+      <fieldset class="field" id="product-set">
+        <legend>원하는 상품</legend>
+        <div class="choices products" id="product-choices" role="radiogroup"></div>
+        <p class="help">모두 비시즌 특가 · 사이트 값 그대로</p>
+        <p class="err" id="e-product" aria-live="polite"></p>
+      </fieldset>
+
+      <div class="field">
+        <label for="f-source">알게 된 곳 <span class="opt">(선택)</span> <span class="match">맞출 것</span></label>
+        <select class="input" id="f-source" name="source">
+          <option value="">골라 주세요</option>
+          <option>인스타그램</option><option>사이트</option><option>강습장</option><option>소개</option><option>그 밖</option>
+        </select>
+      </div>
+
+      <section class="block" aria-labelledby="agree-h">
+        <h2 id="agree-h">안전 약속 · 개인정보 동의</h2>
+        <label class="check" for="f-safety">
+          <input type="checkbox" id="f-safety" name="safety" value="yes" aria-describedby="e-safety">
+          <span>헬멧을 쓰고, 차량·보행자가 없는 곳에서 촬영합니다.</span>
+        </label>
+        <p class="err" id="e-safety" aria-live="polite"></p>
+
+        <dl class="privacy" style="margin-top:var(--spacing-m)" aria-label="개인정보 수집·이용 안내">
+          <dt>목적</dt><dd>코칭 신청 확인, 연락, 영상 피드백</dd>
+          <dt>항목</dt><dd>이름, 휴대폰 번호, 종목·경력, 보내 주신 영상(얼굴·몸·목소리 포함)</dd>
+          <dt>보관 기간</dt><dd><tbd-chip n="8"></tbd-chip> 정해지면 따로 알려 드립니다.</dd>
+          <dt>거부 권리와 불이익</dt><dd>동의하지 않을 수 있으며, 이 경우 코칭 신청이 어렵습니다.</dd>
+        </dl>
+        <p class="help">문구는 법 기준 확인 필요 <span class="match">맞출 것</span></p>
+        <label class="check" for="f-privacy" style="margin-top:var(--spacing-s)">
+          <input type="checkbox" id="f-privacy" name="privacy" value="yes" aria-describedby="e-privacy">
+          <span>위 내용에 동의합니다 (필수)</span>
+        </label>
+        <p class="err" id="e-privacy" aria-live="polite"></p>
+      </section>
+
+      <div class="submit-row">
+        <button type="submit" class="btn" id="submit">신청서 보내기</button>
+        <p class="muted">결제는 신청 후 개별 안내</p>
+        <p class="toast" id="send-toast" role="status" aria-live="polite" hidden style="margin-top:var(--spacing-m)"></p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<app-footer></app-footer>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("apply-form");
+
+  /* 고르기 목록 채우기 */
+  $("f-sport").appendChild(new Option("종목을 골라 주세요", ""));
+  RP.DISCIPLINES.forEach(function (d) { $("f-sport").appendChild(new Option(d.name, d.name)); });
+  $("f-childage").appendChild(new Option("만 나이를 골라 주세요", ""));
+  for (var a = 4; a <= 18; a++) $("f-childage").appendChild(new Option("만 " + a + "세", "만 " + a + "세"));
+  RP.PRODUCTS.forEach(function (p) {
+    var lab = document.createElement("label"); lab.className = "choice";
+    lab.innerHTML = '<input type="radio" name="productId" value="' + p.id + '"><span><b>' + RP.esc(p.name) +
+      (p.badge ? ' <small class="opt">' + p.badge + "</small>" : "") + "</b><em>" + RP.won(p.price) + "</em></span>";
+    $("product-choices").appendChild(lab);
+  });
+
+  function renderSkills(keep) {
+    var box = $("skill-choices"); box.textContent = "";
+    var d = RP.DISCIPLINES.filter(function (x) { return x.name === $("f-sport").value; })[0];
+    if (!d) { box.innerHTML = '<p class="help">종목을 먼저 골라 주세요.</p>'; return; }
+    if (!d.skills.length) { box.innerHTML = '<p class="help">기타 종목은 카톡에서 여쭙겠습니다.</p>'; return; }
+    d.skills.forEach(function (s) {
+      var lab = document.createElement("label"); lab.className = "choice";
+      lab.innerHTML = '<input type="checkbox" name="skills" value="' + RP.esc(s) + '"' + (keep && keep.indexOf(s) > -1 ? " checked" : "") + "><span>" + RP.esc(s) + "</span>";
+      box.appendChild(lab);
+    });
+  }
+  function syncTarget() {
+    var child = form.querySelector('input[name="target"]:checked').value === "자녀";
+    $("child-box").hidden = !child; $("age-box").hidden = child;
+  }
+
+  /* 저장해 둔 값 복원 → 첫 화면에서 고른 상품 반영 */
+  var saved = RP.restoreFormData("apply-form");
+  renderSkills(saved && saved.skills);
+  if (saved) RP.restoreFormData("apply-form");
+  var pd = RP.getPageData();
+  if (pd && pd.productId) {
+    var r = form.querySelector('input[name="productId"][value="' + pd.productId + '"]'); if (r) r.checked = true;
+    RP.clearPageData();
+  }
+  syncTarget();
+
+  form.addEventListener("change", function (e) {
+    if (e.target.id === "f-sport") renderSkills([]);
+    if (e.target.name === "target") syncTarget();
+    clearErr(e.target);
+    RP.saveFormData("apply-form");
+  });
+  form.addEventListener("input", function () { RP.saveFormData("apply-form"); });
+
+  /* 칸에서 나갈 때 확인 (쓰는 중에는 오류를 띄우지 않음) */
+  $("f-phone").addEventListener("blur", function () {
+    var d = this.value.replace(/\D/g, "");
+    if (d && (d.length < 10 || d.length > 11)) setErr("e-phone", "휴대폰 번호 10 ~ 11자리를 적어 주세요", this);
+  });
+
+  function setErr(id, msg, field) { $(id).textContent = msg; if (field && field.setAttribute) field.setAttribute("aria-invalid", "true"); }
+  function clearErr(t) {
+    var map = { "f-name": "e-name", "f-phone": "e-phone", "f-child": "e-child", "f-childage": "e-childage", "f-sport": "e-sport", "f-exp": "e-exp", "f-safety": "e-safety", "f-privacy": "e-privacy" };
+    if (map[t.id]) { $(map[t.id]).textContent = ""; t.removeAttribute("aria-invalid"); }
+    if (t.name === "ageBand") $("e-age").textContent = "";
+    if (t.name === "skills") $("e-skills").textContent = "";
+    if (t.name === "productId") $("e-product").textContent = "";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    Array.prototype.forEach.call(form.querySelectorAll(".err"), function (p) { p.textContent = ""; });
+    Array.prototype.forEach.call(form.querySelectorAll("[aria-invalid]"), function (f) { f.removeAttribute("aria-invalid"); });
+    var v = {
+      name: $("f-name").value.trim(), phone: $("f-phone").value.trim(),
+      target: form.querySelector('input[name="target"]:checked').value,
+      childName: $("f-child").value.trim(), childAge: $("f-childage").value,
+      ageBand: (form.querySelector('input[name="ageBand"]:checked') || {}).value || "",
+      sport: $("f-sport").value, exp: $("f-exp").value,
+      skills: Array.prototype.map.call(form.querySelectorAll('input[name="skills"]:checked'), function (i) { return i.value; }),
+      productId: (form.querySelector('input[name="productId"]:checked') || {}).value || "",
+      source: $("f-source").value
+    };
+    var errs = [], digits = v.phone.replace(/\D/g, "");
+    if (!v.name) errs.push(["e-name", "이름을 적어 주세요", $("f-name")]);
+    if (digits.length < 10 || digits.length > 11) errs.push(["e-phone", "휴대폰 번호 10 ~ 11자리를 적어 주세요", $("f-phone")]);
+    if (v.target === "자녀") {
+      if (!v.childName) errs.push(["e-child", "아이 이름을 적어 주세요", $("f-child")]);
+      if (!v.childAge) errs.push(["e-childage", "아이 만 나이를 골라 주세요", $("f-childage")]);
+    } else if (!v.ageBand) errs.push(["e-age", "나이 구간을 골라 주세요", form.querySelector('input[name="ageBand"]')]);
+    if (!v.sport) errs.push(["e-sport", "종목을 골라 주세요", $("f-sport")]);
+    if (!v.exp) errs.push(["e-exp", "라이딩 경력을 골라 주세요", $("f-exp")]);
+    if (v.sport && v.sport !== "기타" && !v.skills.length) errs.push(["e-skills", "배우고 싶은 기술을 하나 이상 골라 주세요", form.querySelector('input[name="skills"]')]);
+    if (!v.productId) errs.push(["e-product", "원하는 상품을 골라 주세요", form.querySelector('input[name="productId"]')]);
+    if (!$("f-safety").checked) errs.push(["e-safety", "안전 약속에 체크해 주세요", $("f-safety")]);
+    if (!$("f-privacy").checked) errs.push(["e-privacy", "개인정보 동의가 필요합니다", $("f-privacy")]);
+
+    if (errs.length) {
+      errs.forEach(function (x) { setErr(x[0], x[1], x[2]); });
+      var first = errs[0][2]; first.focus(); first.scrollIntoView({ block: "center" });
+      return; /* 이미 쓴 칸은 지우지 않음 */
+    }
+    /* 보내는 중: 버튼 잠금 (두 번 신청 막음) */
+    var btn = $("submit"); btn.disabled = true;
+    btn.innerHTML = '보내는 중… <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
+    var toast = $("send-toast"); toast.hidden = false; toast.textContent = "보내는 중…";
+    if (v.target === "자녀") v.ageBand = "만 19세 미만 (자녀 " + v.childAge + ")";
+    v.status = "대기";
+    setTimeout(function () {
+      RP.saveApplication(v);
+      RP.navigateTo("03-접수완료.html", { from: "S2", name: v.name, productId: v.productId });
+    }, 600);
+  });
+});
+</script>
+</body>
+</html>

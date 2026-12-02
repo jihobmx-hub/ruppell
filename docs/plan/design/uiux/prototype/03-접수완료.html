@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S3 접수 완료 | 루펠 온라인 코칭</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  .done{padding-top:var(--spacing-xxl);padding-bottom:var(--spacing-xxl);max-width:720px}
+  .thanks{font-family:var(--font-en);font-style:italic;font-weight:900;font-size:clamp(44px,12vw,88px);line-height:1;color:var(--color-text-primary);letter-spacing:0}
+  .done h2{font-size:24px;margin-top:var(--spacing-s)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:var(--spacing-xl) 0;counter-reset:s}
+  .steps li{position:relative;text-align:center;font-size:13px;font-weight:700;color:var(--color-text-secondary-2);padding-top:34px}
+  .steps li::before{content:"○";position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;border:2px solid var(--color-input-line);display:flex;align-items:center;justify-content:center;line-height:24px;color:transparent}
+  .steps li.now{color:var(--color-success)}
+  .steps li.now::before{content:"✓";background:var(--color-success);border-color:var(--color-success);color:var(--color-bg-dark);font-weight:900}
+  .steps li.now b{display:block;font-size:12px}
+  .how dl{display:grid;gap:10px}
+  .how dl div{display:grid;grid-template-columns:7em 1fr;gap:8px}
+  .how dt{color:var(--color-secondary);font-weight:700;font-size:var(--font-size-label)}
+  .how dd{color:var(--color-text-primary)}
+  .back{margin-top:var(--spacing-xl);display:grid;gap:var(--spacing-s)}
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<app-header current="S3"></app-header>
+
+<main id="main" role="main" class="wrap done" tabindex="-1">
+  <p class="thanks" id="done-h" tabindex="-1">THANK YOU!</p>
+  <h1 style="font-size:24px;margin-top:var(--spacing-s)" id="done-msg">신청이 접수되었습니다.</h1>
+
+  <ol class="steps" aria-label="진행 단계">
+    <li class="now" aria-current="step">접수<b>지금</b></li>
+    <li>코치 연락</li>
+    <li>준비 한 장</li>
+    <li>결제</li>
+  </ol>
+
+  <section class="card how" aria-labelledby="how-h">
+    <h2 id="how-h" style="font-size:20px;margin-bottom:var(--spacing-m)">연락 오는 길</h2>
+    <dl>
+      <div><dt>연락 방법</dt><dd>카카오톡 (안 닿으면 문자)</dd></div>
+      <div><dt>보내는 사람</dt><dd>루펠 이지호 코치</dd></div>
+      <div><dt>연락 오는 때</dt><dd><tbd-chip n="4"></tbd-chip></dd></div>
+      <div><dt>카톡 연결 길</dt><dd><tbd-chip n="9"></tbd-chip></dd></div>
+    </dl>
+    <p style="margin-top:var(--spacing-m);color:var(--color-text-body)">결제 방법도 함께 안내드립니다. <span class="match">맞출 것</span></p>
+  </section>
+
+  <p class="next" style="margin-top:var(--spacing-l)"><b>NEXT</b>다음 할 일: 연락받을 번호로 온 카톡을 확인해 주세요.</p>
+
+  <div class="back">
+    <p class="muted">신청을 취소하려면 카톡으로 한 마디 주세요.</p>
+    <p class="muted">직접 배우고 싶다면 <a href="https://jihobmx-hub.github.io/ruppell/" target="_blank" rel="noopener">오프라인 강습 ↗<span class="sr-only"> (새 창)</span></a></p>
+    <p class="muted"><a href="01-첫화면.html">첫 화면으로</a></p>
+  </div>
+</main>
+
+<app-footer></app-footer>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var pd = RP.getPageData();
+  if (pd && pd.from === "S2") {
+    /* 신청서에서 막 넘어옴: 접수 완료 제목으로 눈을 옮김 */
+    document.getElementById("done-h").focus({ preventScroll: true });
+    RP.clearPageData();
+  }
+});
+</script>
+</body>
+</html>

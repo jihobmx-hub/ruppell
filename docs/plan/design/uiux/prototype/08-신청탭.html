@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 신청 탭 | 루펠 코치 시트</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<proto-bar></proto-bar>
+<main id="main" role="main" class="wrap" style="padding-bottom:var(--spacing-xxl)">
+  <div class="screen-title">
+    <p class="k">G1 · COACH GOOGLE SHEET</p>
+    <h1>코치 시트 · 신청 탭</h1>
+    <p class="muted">코치 본인만 봄 (주소만 알면 보이는 공유 없음). 하루 한 번 확인. 이름·연락처 칸은 좁게 접어 둠.</p>
+  </div>
+  <nav class="gtabs" aria-label="시트 탭">
+    <a href="08-신청탭.html" aria-current="page">G1 신청</a><a href="09-건수장부탭.html">G2 건수 장부</a><a href="10-동의탭.html">G3 동의</a><a href="11-지표탭.html">G4 지표</a>
+  </nav>
+  <div class="sheet-wrap" role="region" aria-label="신청 탭 표, 옆으로 밀어 보기" tabindex="0">
+    <table class="sheet">
+      <caption class="sr-only">신청 탭: 손님 한 줄씩</caption>
+      <thead><tr>
+        <th scope="col">손님 번호</th><th scope="col">접수일</th><th scope="col">이름·연락처</th><th scope="col">나이 구간 ▼</th>
+        <th scope="col">상태 ▼ (11개)</th><th scope="col">종목 ▼</th><th scope="col">상품 ▼</th><th scope="col">3칸 답</th><th scope="col">카드 번호</th>
+        <th scope="col">영상 이름</th><th scope="col">받은 날</th><th scope="col">지울 날</th><th scope="col">지운 날</th>
+        <th scope="col">영상 보기 분</th><th scope="col">카드 쓰기 분</th><th scope="col">기록·연락 분</th><th scope="col">건 종류 ▼</th>
+        <th scope="col">되받기 결과 ▼</th><th scope="col">지금 숙제</th><th scope="col">통과 기준</th><th scope="col">진도·넘은 날</th>
+        <th scope="col">멈춤 까닭 ▼</th><th scope="col">알게 된 곳 ▼</th><th scope="col">다툼</th>
+      </tr></thead>
+      <tbody id="g1-body"></tbody>
+    </table>
+  </div>
+  <p class="gnote">▼ = 고르기 목록. 목록 밖 값은 넣지 못함. 상태 색 3가지 (기다림 = 하늘색 · 진행 중 = 초록 · 멈춤·쉼·취소 = 회색) + 글자 상태 이름 늘 함께.</p>
+  <p class="gnote">지울 날 계산식은 <tbd-chip n="8"></tbd-chip> 뒤에 채움. 줄의 값은 모두 예시 (실제 손님 0명).</p>
+  <p class="gnote" role="status" aria-live="polite" id="g1-msg"></p>
+</main>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var c = RP.getCustomer(), p = RP.product(c.productId);
+  var opts = RP.STATUSES.map(function (s) { return '<option' + (s === c.status ? " selected" : "") + ">" + s + "</option>"; }).join("");
+  var tr = document.createElement("tr");
+  tr.innerHTML =
+    "<td>" + c.no + ' <span class="example">예시</span></td><td>' + c.receivedAt + "</td>" +
+    '<td class="lock">' + RP.esc(c.name) + " · " + RP.maskPhone(c.phone) + "</td><td>" + RP.esc(c.ageBand) + "</td>" +
+    '<td><label class="sr-only" for="g1-status">상태</label><select id="g1-status">' + opts + '</select> <span class="st" id="g1-st"></span></td>' +
+    "<td>" + RP.esc(c.sport) + "</td><td>" + RP.esc(p.name) + "</td><td>…</td><td>" + c.card + "</td>" +
+    "<td>" + c.no + "_01</td><td>2026-12-○○</td><td><span class=\"tbd\">[미정 8]</span></td><td>-</td>" +
+    "<td>-</td><td>-</td><td>-</td><td>첫 영상</td><td>-</td><td>무릎 먼저 접기 (예시)</td><td>낮은 턱 3번 중 2번 (예시)</td><td>-</td>" +
+    "<td>-</td><td>" + RP.esc(c.source || "-") + "</td><td>-</td>";
+  document.getElementById("g1-body").appendChild(tr);
+  var sel = document.getElementById("g1-status"), st = document.getElementById("g1-st");
+  function paint() { st.className = "st " + RP.STATUS_CLASS[sel.value]; st.textContent = sel.value; }
+  sel.addEventListener("change", function () {
+    paint();
+    var a = RP.getCustomer(); a.status = sel.value; delete a.isSample; RP.saveApplication(a);
+    document.getElementById("g1-msg").textContent = "상태를 \"" + sel.value + "\"(으)로 바꿨습니다.";
+  });
+  paint();
+});
+</script>
+</body>
+</html>

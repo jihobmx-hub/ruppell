@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G3 동의 탭 | 루펠 코치 시트</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+</head>
+<body>
+<proto-bar></proto-bar>
+<main id="main" role="main" class="wrap" style="padding-bottom:var(--spacing-xxl)">
+  <div class="screen-title">
+    <p class="k">G3 · COACH GOOGLE SHEET</p>
+    <h1>코치 시트 · 동의 탭</h1>
+    <p class="muted">한 줄 = 동의 한 번 바뀜. 덮어쓰지 않고 줄을 쌓음. 이미 받은 동의는 다시 묻지 않음. 안 해도 코칭은 똑같음.</p>
+  </div>
+  <nav class="gtabs" aria-label="시트 탭">
+    <a href="08-신청탭.html">G1 신청</a><a href="09-건수장부탭.html">G2 건수 장부</a><a href="10-동의탭.html" aria-current="page">G3 동의</a><a href="11-지표탭.html">G4 지표</a>
+  </nav>
+  <div class="sheet-wrap" role="region" aria-label="동의 탭 표, 옆으로 밀어 보기" tabindex="0">
+    <table class="sheet">
+      <caption class="sr-only">동의 탭</caption>
+      <thead><tr><th scope="col">날짜</th><th scope="col">손님 번호</th><th scope="col">종류 ▼</th><th scope="col">받음·거둠 ▼</th><th scope="col">누가 ▼</th><th scope="col">다시 알릴 날</th></tr></thead>
+      <tbody id="g3-body"></tbody>
+    </table>
+  </div>
+  <p class="gnote">종류 ▼ = 홍보 / 숙제 알림 / 광고성. 누가 ▼ = 본인 / 보호자 / 아이. 기본 개인정보 동의는 신청서(S2)에서 받음.</p>
+  <p class="gnote">예시 줄은 "묻기 전" 상태만 보임. 받은 동의 수를 지어내지 않음.</p>
+  <p class="gnote">거둠("그만 써 주세요") 때는 지운 곳·날을 알리는 글을 보냄. 홍보 게시물 내리는 기한 <tbd-chip n="8"></tbd-chip></p>
+</main>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var c = RP.getCustomer(), who = c.target === "자녀" ? "보호자" : "본인";
+  ["홍보", "숙제 알림", "광고성"].forEach(function (k) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<td>-</td><td>" + c.no + ' <span class="example">예시</span></td><td>' + k + "</td><td>아직 묻지 않음</td><td>" + who + "</td><td>" + (k === "숙제 알림" ? '<span class="tbd">[미정 3]</span>' : "-") + "</td>";
+    document.getElementById("g3-body").appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G4 지표 탭 | 루펠 코치 시트</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  table.sheet td.none{color:#5b667f}
+  .hours td.signal{background:#A2CAFC}
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<main id="main" role="main" class="wrap" style="padding-bottom:var(--spacing-xxl)">
+  <div class="screen-title">
+    <p class="k">G4 · COACH GOOGLE SHEET</p>
+    <h1>코치 시트 · 지표 탭</h1>
+    <p class="muted">주 1회, 신청·장부·동의 탭을 수식으로 모음. 끝점이 없는 지표는 "아직 없음" (0으로 세지 않음). 목표는 PRD 10장 그대로.</p>
+  </div>
+  <nav class="gtabs" aria-label="시트 탭">
+    <a href="08-신청탭.html">G1 신청</a><a href="09-건수장부탭.html">G2 건수 장부</a><a href="10-동의탭.html">G3 동의</a><a href="11-지표탭.html" aria-current="page">G4 지표</a>
+  </nav>
+  <div class="sheet-wrap" role="region" aria-label="지표 표, 옆으로 밀어 보기" tabindex="0">
+    <table class="sheet">
+      <caption class="sr-only">지표 1 ~ 10</caption>
+      <thead><tr><th scope="col">지표</th><th scope="col">무엇을 재나</th><th scope="col">성인 값</th><th scope="col">보호자 값</th><th scope="col">목표</th></tr></thead>
+      <tbody id="g4-body"></tbody>
+    </table>
+  </div>
+
+  <h2 style="font-size:20px;margin:var(--spacing-xl) 0 var(--spacing-s)">이번 달 코치 시간</h2>
+  <div class="sheet-wrap" role="region" aria-label="코치 시간 표" tabindex="0">
+    <table class="sheet hours">
+      <thead><tr><th scope="col">누적</th><th scope="col">상한 (가설)</th><th scope="col">신호선</th><th scope="col">상태</th></tr></thead>
+      <tbody><tr><td class="none">아직 없음</td><td>20시간</td><td>14시간 (70%)</td><td id="g4-sig">신호 전 · 14시간에 닿으면 칸이 하늘색 → 대표 결정 신호</td></tr></tbody>
+    </table>
+  </div>
+  <p class="gnote">정원·시간 상한 순서 <tbd-chip n="10"></tbd-chip>. 손님 0명 단계라 모든 값은 비어 있음 (지어낸 숫자 없음).</p>
+</main>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var rows = [
+    ["지표-1", "유료 손님 수 (성인·보호자 따로)", "10명 (기간은 대표 결정)"],
+    ["지표-2", "두 번째 달 결제 비율", "50%"],
+    ["지표-3", "문의 → 쓸 수 있는 첫 영상 → 결제 비율", "첫 10명 뒤 정함"],
+    ["지표-4", "고칠 것 1개를 말한 손님 비율", "기준선 잰 뒤 정함"],
+    ["지표-5", "막힌 기술 넘기까지 걸린 주 수", "기준선 잰 뒤 정함"],
+    ["지표-6", "1건 손님 30일 안 두 번째 영상·결제 비율", "첫 10명 뒤 정함"],
+    ["지표-7", "\"하나로 정해 줌\"이라 답한 손님 수", "목표 없음"],
+    ["지표-8", "코치 1시간당 매출", "3만 원 이상 (가설 기준선)"],
+    ["지표-9", "출처별 문의 수", "첫 10명 뒤 정함"],
+    ["지표-10", "손일 비중 (기록·연락 분 ÷ 전체 온라인 시간)", "첫 10명 뒤 정함"]
+  ];
+  var body = document.getElementById("g4-body");
+  rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = "<th scope=\"row\">" + r[0] + "</th><td>" + RP.esc(r[1]) + '</td><td class="none">아직 없음</td><td class="none">아직 없음</td>' +
+      (/정함|없음/.test(r[2]) ? '<td class="none">' + RP.esc(r[2]) + " (비움)</td>" : "<td>" + RP.esc(r[2]) + "</td>");
+    body.appendChild(tr);
+  });
+});
+</script>
+</body>
+</html>

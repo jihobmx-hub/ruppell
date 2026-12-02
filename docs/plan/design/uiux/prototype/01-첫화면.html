@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>S1 첫 화면 | 루펠 온라인 코칭</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  .hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;padding:96px 0 var(--spacing-xxl);background:#05070d url(assets/coach-air-jp.jpg) 70% 20%/cover no-repeat}
+  .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.25) 0%,rgba(5,7,13,.75) 45%,#05070d 92%)}
+  .hero .wrap{position:relative}
+  .hero .eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--color-secondary);margin-bottom:var(--spacing-m)}
+  .hero h1 em{font-style:normal;color:var(--color-text-primary)}
+  .hero .lead{margin:var(--spacing-m) 0;max-width:34em}
+  .hero .from{font-weight:700;color:var(--color-text-primary);margin-bottom:var(--spacing-l)}
+  .hero .from b{font-family:var(--font-en);font-style:italic;font-size:22px;color:var(--color-secondary)}
+  .hero .meta{margin-top:var(--spacing-l);font-family:var(--font-en);font-style:italic;font-weight:800;letter-spacing:.12em;font-size:12px;color:var(--color-text-secondary-2)}
+  .hero .anim{animation:rise .3s var(--ease) both}
+  .hero .anim2{animation:rise .3s .1s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .s-head{margin-bottom:var(--spacing-l)}
+  .why .no{font-family:var(--font-en);font-style:italic;font-weight:800;color:var(--color-secondary)}
+  .why .q{color:var(--color-text-secondary-2)!important}
+  .proof{display:flex;flex-wrap:wrap;gap:var(--spacing-s);margin-top:var(--spacing-l)}
+  .proof li{padding:4px 12px;border:1px solid var(--color-line-2);border-radius:var(--radius-pill);font-size:14px;font-weight:700;color:var(--color-text-body)}
+  .disc li{position:relative;overflow:hidden;border-radius:var(--radius-card);border:1px solid var(--color-line-2);min-height:220px;display:flex;align-items:flex-end;background-size:cover;background-position:center}
+  .disc li::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.2),rgba(5,7,13,.92) 70%)}
+  .disc .body{position:relative;padding:var(--spacing-l)}
+  .disc .wm{height:26px;width:auto;margin-bottom:var(--spacing-s);opacity:.95}
+  .disc h3 span{font-size:14px;color:var(--color-secondary);font-weight:700;margin-left:6px}
+  .disc p{color:var(--color-text-body)}
+  .flow{counter-reset:f;display:grid;gap:var(--spacing-s)}
+  .flow li{counter-increment:f;display:flex;gap:12px;align-items:flex-start;padding:var(--spacing-m);background:var(--color-bg-card);border:1px solid var(--color-line-2);border-radius:var(--radius-card)}
+  .flow li::before{content:counter(f,decimal-leading-zero);font-family:var(--font-en);font-style:italic;font-weight:800;color:var(--color-secondary);font-size:20px;line-height:1.3}
+  .flow p{font-size:15px;color:var(--color-text-secondary-2)}
+  .rules{display:grid;gap:var(--spacing-s);margin-bottom:var(--spacing-m)}
+  .rules li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-line)}
+  .rules b{color:var(--color-text-primary);min-width:5.5em}
+  .prices li{display:flex;flex-direction:column;gap:6px}
+  .prices .en{font-size:12px;letter-spacing:.12em;color:var(--color-secondary)}
+  .prices .price{font-family:var(--font-en);font-style:italic;font-weight:900;font-size:30px;color:var(--color-text-primary);line-height:1.2}
+  .prices .btn-line{margin-top:auto}
+  .fine{font-size:var(--font-size-caption);color:var(--color-text-secondary);margin-top:var(--spacing-m)}
+  .fbsheet{background:var(--color-bg-light);color:var(--paper-body);border-radius:var(--radius-card);padding:var(--spacing-l);position:relative}
+  .fbsheet .hd{display:flex;justify-content:space-between;gap:8px;border-bottom:2px solid var(--paper-ink);padding-bottom:8px;margin-bottom:12px;color:var(--paper-ink)}
+  .fbsheet .hd span{color:var(--paper-muted);font-size:14px}
+  .fbsheet dt{color:var(--color-primary);font-weight:800;margin-top:10px}
+  .fbsheet dt::before{content:"■ "}
+  .fbsheet dd{margin:2px 0 0}
+  .fbsheet .stamp{display:block;text-align:right;margin-top:14px;font-family:var(--font-en);font-weight:700;letter-spacing:.12em;font-size:12px;color:var(--paper-muted)}
+  .coach figure img{border-radius:var(--radius-card);width:100%;max-height:520px;object-fit:cover;object-position:50% 15%}
+  .coach .nm{font-family:var(--font-en);font-style:italic;font-weight:900;font-size:clamp(44px,8vw,80px);line-height:.95;letter-spacing:0}
+  .cvtabs{display:flex;flex-wrap:wrap;gap:var(--spacing-s);margin:var(--spacing-l) 0 var(--spacing-m)}
+  .cvtabs [aria-selected="true"]{background:var(--color-bg-light);color:var(--paper-ink);border-color:var(--color-bg-light)}
+  .cv li{padding:10px 0;border-bottom:1px solid var(--color-line);color:var(--color-text-body)}
+  .cv i{font-style:normal;font-size:12px;font-weight:800;color:var(--color-bg-dark);background:var(--color-secondary);border-radius:4px;padding:1px 6px;margin-right:8px}
+  .ride{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-s)}
+  .ride img{border-radius:var(--radius-card);width:100%;height:180px;object-fit:cover}
+  .ride .wide{grid-column:1/-1}
+  .faq details{border-bottom:1px solid var(--color-line)}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-weight:900;font-size:1.05rem;color:var(--color-text-primary);min-height:44px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--color-secondary);transition:transform .3s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq .a{margin:0 0 1.2rem}
+  .off{display:flex;flex-direction:column;gap:var(--spacing-m);padding:var(--spacing-l);border:1px solid var(--color-line-2);border-radius:var(--radius-card);background:linear-gradient(90deg,rgba(31,79,255,.18),transparent)}
+  @media (min-width:640px){
+    .prices{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:860px){
+    .flow{grid-template-columns:repeat(5,1fr)}
+    .flow li{flex-direction:column}
+    .prices{grid-template-columns:repeat(4,1fr)}
+    .coach{display:grid;grid-template-columns:1fr 1.2fr;gap:var(--spacing-xxl);align-items:start}
+    .ride{grid-template-columns:repeat(3,1fr)}
+    .ride img{height:260px}
+    .fbwrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-xxl);align-items:center}
+    .off{flex-direction:row;justify-content:space-between;align-items:center}
+  }
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<app-header current="S1"></app-header>
+
+<main id="main" role="main">
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow anim">MTB 입문 ~ 중급 · BMX 입문 ~ 엘리트 · 나이 제한 없음</p>
+    <h1 class="anim"><span class="nw">국가대표 출신 코치의</span><br><em>1:1 영상 코칭</em></h1>
+    <p class="lead anim">연습 영상을 카카오톡으로 보내면 <span class="nw">보낸 당일,</span> <span class="nw">지금 가장 먼저 고칠 점과</span> <span class="nw">연습법을 알려 드립니다.</span></p>
+    <p class="from anim"><b id="from-price">18,000원</b>부터 · <span class="nw">보낸 당일 피드백</span> <tbd-chip n="4" text="미정 4 · 기준 시각"></tbd-chip></p>
+    <a class="btn anim2" href="02-신청서.html" data-cta="hero">신청하기 <span class="arr" aria-hidden="true">→</span></a>
+    <p class="meta">RUPPELL ONLINE COACHING</p>
+  </div>
+</header>
+
+  <section class="section wrap" id="why" aria-labelledby="why-h">
+    <div class="s-head"><p class="k">WHY RUPPELL?</p><h2 id="why-h">혼자 연습해도 늘지 않던<br>이유를 찾아 드립니다</h2></div>
+    <ul class="grid grid-3 why">
+      <li class="card"><span class="no">01</span><p class="q">유튜브 보고 따라 해도 안 돼요</p><h3>하는 방법보다, 내 문제부터</h3><p>유튜브는 기술을 하는 방법만 알려 줍니다. RUPPELL은 내 영상을 보고 지금 가장 시급한 문제를 찾아, 그 부분부터 고칩니다.</p></li>
+      <li class="card"><span class="no">02</span><p class="q">동호회 선배에게 물어보면 안 되나요?</p><h3>검증된 코치가 직접 봐요</h3><p>국가대표 출신, 전문스포츠지도사 2급 헤드 코치가 직접 분석합니다.</p></li>
+      <li class="card"><span class="no">03</span><p class="q">레슨 받으러 갈 시간이 없어요</p><h3>카톡으로 보내면 그날 답장</h3><p>장소와 시간에 상관없이, 연습 영상을 카카오톡이나 문자로 보내면 보낸 당일 피드백을 받습니다.</p></li>
+    </ul>
+    <ul class="proof" aria-label="코치 경력 요약">
+      <li>BMX 프리스타일 국가대표</li><li>아시아 선수권 동메달</li><li>한국 내셔널 챔피언</li><li>BMX 국가대표 선발전 1위</li><li>전문스포츠지도사 2급</li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="program" aria-labelledby="program-h">
+    <div class="s-head"><p class="k">코칭 범위</p><h2 id="program-h">종목과 레벨에 맞춘<br>1:1 동작 분석</h2></div>
+    <ul class="grid grid-3 disc">
+      <li style="background-image:url(assets/bgs-mtb.jpg)"><div class="body"><img class="wm" src="assets/word2-mtb.png" alt="" aria-hidden="true"><h3>MTB 평지 트릭 <span>입문 ~ 중급</span></h3><p>평지 기본 트릭부터 에어 기술까지</p></div></li>
+      <li style="background-image:url(assets/bgs-freestyle.jpg)"><div class="body"><img class="wm" src="assets/word2-freestyle.png" alt="" aria-hidden="true"><h3>BMX 프리스타일 <span>입문 ~ 엘리트</span></h3><p>기본기부터 대회 런까지, 단계별 맞춤 코칭</p></div></li>
+      <li style="background-image:url(assets/bgs-racing.jpg)"><div class="body"><img class="wm" src="assets/word2-racing.png" alt="" aria-hidden="true"><h3>BMX 레이싱 <span>입문 ~ 엘리트</span></h3><p>기본기부터 기록을 줄이는 상급 노하우까지</p></div></li>
+    </ul>
+  </section>
+
+  <section class="section wrap" id="flow" aria-labelledby="flow-h">
+    <div class="s-head"><p class="k">진행 방법</p><h2 id="flow-h">신청부터 피드백까지</h2></div>
+    <ol class="flow">
+      <li><div><h3>신청</h3><p>신청서 작성 후 코치가 개별 연락, 결제 안내</p></div></li>
+      <li><div><h3>준비 한 장 <span class="match">맞출 것</span></h3><p>찍는 법·다시 찍을 까닭·안전을 카드 3장으로 먼저 받음</p></div></li>
+      <li><div><h3>영상 전송</h3><p>결제 확인 후 촬영 가이드에 맞춰 찍은 연습 영상을 카카오톡이나 문자로 전송</p></div></li>
+      <li><div><h3>당일 피드백</h3><p>영상을 보낸 당일, 헤드 코치가 직접 분석한 교정 포인트와 연습 방법 전달</p></div></li>
+      <li><div><h3>연습 후 재전송</h3><p>교정 후 다시 촬영해 변화 확인</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="film" aria-labelledby="film-h">
+    <div class="s-head"><p class="k">촬영 가이드</p><h2 id="film-h">정확한 분석을 위한<br>4가지 기준</h2></div>
+    <ul class="rules">
+      <li><b>측면 전신</b><span>폰을 가로로 고정, 머리부터 바퀴까지 화면 안에</span></li>
+      <li><b>10 ~ 20초</b><span>핵심 동작만 짧게</span></li>
+      <li><b>3회 반복</b><span>같은 기술 3회, 반복 동작 비교로 정확한 원인 분석</span></li>
+      <li><b>밝은 장소</b><span>역광을 피해 동작이 선명하게</span></li>
+    </ul>
+    <p class="safety">▌안전 필수 · 헬멧 착용, 차량과 보행자가 없는 안전한 장소에서 촬영</p>
+  </section>
+
+  <section class="section wrap" id="price" aria-labelledby="price-h">
+    <div class="s-head"><p class="k">가격</p><h2 id="price-h">필요한 만큼만 선택</h2>
+      <p style="margin-top:8px"><span class="pill pill-go">비시즌 특가</span> <span class="muted">시즌가 비교 표시</span> <tbd-chip text="대표 확인 필요"></tbd-chip></p></div>
+    <ul class="grid prices" id="price-grid"></ul>
+    <p class="fine" id="season-fine"></p>
+  </section>
+
+  <section class="section wrap" aria-labelledby="fb-h">
+    <div class="fbwrap">
+      <div><div class="s-head"><p class="k">피드백 구성</p><h2 id="fb-h">영상 1건당<br>3가지 피드백 제공</h2></div>
+        <p>1개월 매일 코칭은 보완점 1개와 맞춤 연습 방법 1개로 간결하게 제공됩니다.</p></div>
+      <figure class="fbsheet" aria-label="피드백 예시">
+        <div class="hd"><b>RUPPELL · FEEDBACK</b><span>예시 · MTB 바니홉</span></div>
+        <dl>
+          <dt>보완점</dt><dd>지금 가장 먼저 고쳐야 할 동작과 원인</dd>
+          <dt>맞춤 연습 방법</dt><dd>보완점을 고치기 위한 연습 방법</dd>
+          <dt>추후 연습 방법</dt><dd>다음 단계로 넘어가기 위한 연습 방향</dd>
+        </dl>
+        <span class="stamp">HEAD COACH · J.LEE</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap" id="coach" aria-labelledby="coach-h">
+    <div class="coach">
+      <figure><img src="assets/coach-waist.jpg" alt="헤드 코치 이지호" width="900" height="1347" loading="lazy"></figure>
+      <div>
+        <p class="k">국가대표 출신 헤드 코치 직접 분석</p>
+        <h2 id="coach-h" class="nm">JIHO<br>LEE</h2>
+        <p style="font-weight:700;color:var(--color-text-primary);margin-top:8px">이지호 헤드 코치</p>
+        <div class="cvtabs" role="tablist" aria-label="코치 경력">
+          <button type="button" class="btn-line" role="tab" id="t-fs" aria-controls="cv-fs" aria-selected="true">BMX 프리스타일</button>
+          <button type="button" class="btn-line" role="tab" id="t-rc" aria-controls="cv-rc" aria-selected="false" tabindex="-1">BMX 레이싱</button>
+          <button type="button" class="btn-line" role="tab" id="t-cf" aria-controls="cv-cf" aria-selected="false" tabindex="-1">지도 · 자격</button>
+        </div>
+        <ul class="cv" id="cv-fs" role="tabpanel" aria-labelledby="t-fs" tabindex="0">
+          <li>대한체육회 BMX 프리스타일 국가대표 (2018)</li>
+          <li><i>국내 최초</i>BMX 프리스타일 아시아 선수권 대회 동메달</li>
+          <li><i>국내 최초</i>춘천 인터내셔널 BMX 프리스타일 챔피언십 우승</li>
+          <li>BMX 프리스타일 한국 내셔널 챔피언</li>
+          <li>춘천레저스포츠 전국 액션스포츠 챔피언십 3관왕</li>
+        </ul>
+        <ul class="cv" id="cv-rc" role="tabpanel" aria-labelledby="t-rc" tabindex="0" hidden>
+          <li>BMX 국가대표 선발전 1위</li>
+          <li>문화체육관광부 전국 학생 BMX 대회 1위</li>
+          <li>BMX Korea Cup 1위</li>
+          <li>위아위스배 전국 BMX 대회 1위</li>
+          <li>양양 전국 BMX 왕중왕전 1위</li>
+        </ul>
+        <ul class="cv" id="cv-cf" role="tabpanel" aria-labelledby="t-cf" tabindex="0" hidden>
+          <li><i>지도</i>2023 하계 청소년 국가대표 코치</li>
+          <li><i>지도</i>서울 BMX 유소년팀 코치</li>
+          <li><i>지도</i>노원 X-TOP BMX 코치</li>
+          <li><i>학력</i>경희대학교 스포츠지도학과</li>
+          <li><i>자격</i>전문스포츠지도사 2급</li>
+        </ul>
+      </div>
+    </div>
+    <div class="ride" style="margin-top:var(--spacing-xl)">
+      <img src="assets/coach-podium.jpg" alt="춘천 BMX 프리스타일 챔피언십 시상대에 선 이지호 코치" loading="lazy" style="object-position:50% 20%">
+      <img src="assets/coach-mtb-win.jpg" alt="MTB 빅에어 점프 콘테스트 우승 보드를 든 이지호 코치" loading="lazy" style="object-position:50% 40%">
+      <img class="wide" src="assets/coach-mtb-flip.jpg" alt="MTB 백플립을 하는 이지호 코치" loading="lazy">
+    </div>
+  </section>
+
+  <section class="section wrap" id="faq" aria-labelledby="faq-h">
+    <div class="s-head"><p class="k">자주 묻는 질문</p><h2 id="faq-h">신청 전에 궁금한 것들</h2></div>
+    <div class="faq">
+      <details><summary>영상은 어떻게 보내나요?</summary><p class="a">카카오톡이나 문자로 보내 주시면 됩니다. 촬영 방법은 위의 촬영 가이드를 참고해 주세요.</p></details>
+      <details><summary>피드백은 언제 받나요?</summary><p class="a">영상을 보낸 당일 받습니다. 기준 시각 <tbd-chip n="4"></tbd-chip></p></details>
+      <details><summary>나이 제한이 있나요?</summary><p class="a">없습니다. 아이부터 성인까지 누구나 신청할 수 있습니다. 만 14세 미만은 보호자가 신청해 주세요.</p></details>
+      <details><summary>묶음 상품은 언제까지 쓸 수 있나요?</summary><p class="a">3건 묶음은 1개월, 5건 묶음은 2개월 안에 사용하시면 됩니다.</p></details>
+      <details><summary>1개월 매일 코칭은 주말에도 되나요?</summary><p class="a">네, 주말을 포함해 매일 받을 수 있습니다.</p></details>
+      <details><summary>결제는 언제 하나요?</summary><p class="a">신청서를 보내 주시면 코치가 직접 연락드려 결제 방법을 안내해 드립니다.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="오프라인 강습" style="padding-bottom:var(--spacing-xxl)">
+    <div class="off">
+      <p><b style="color:var(--color-text-primary)">직접 만나서 배우고 싶다면</b><br><span class="muted">RUPPELL BMX 아카데미 오프라인 정규 강습</span></p>
+      <a class="btn-line" href="https://jihobmx-hub.github.io/ruppell/" target="_blank" rel="noopener">오프라인 강습 신청하러 가기 ↗<span class="sr-only"> (새 창)</span></a>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>
+<app-sticky-cta></app-sticky-cta>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  /* 가격 카드: 사이트 값 그대로, 누르면 신청서 상품이 골라진 채로 감 */
+  var grid = document.getElementById("price-grid");
+  RP.PRODUCTS.forEach(function (p) {
+    var li = document.createElement("li"); li.className = "card";
+    li.innerHTML = '<span class="en">' + p.en + "</span><h3>" + RP.esc(p.name) +
+      (p.badge ? ' <span class="pill pill-sky">' + p.badge + "</span>" : "") + "</h3>" +
+      '<p class="price">' + RP.won(p.price) + '</p><p><span class="pill pill-go">비시즌 특가</span></p>' +
+      "<p>" + RP.esc(p.desc) + "</p>" +
+      '<a class="btn-line" href="02-신청서.html" data-product="' + p.id + '">이 상품으로 신청 <span aria-hidden="true">→</span></a>';
+    grid.appendChild(li);
+  });
+  grid.addEventListener("click", function (e) {
+    var a = e.target.closest("a[data-product]"); if (!a) return;
+    e.preventDefault(); RP.navigateTo("02-신청서.html", { productId: a.getAttribute("data-product") });
+  });
+  document.getElementById("season-fine").textContent = RP.SEASON_FINE;
+  document.getElementById("from-price").textContent = RP.won(Math.min.apply(null, RP.PRODUCTS.map(function (p) { return p.price; })));
+
+  /* 경력 탭: 누르기 + 화살표 자판 */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function select(t) {
+    tabs.forEach(function (x) {
+      var on = x === t; x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { select(t); });
+    t.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length]; select(n); n.focus();
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K4 계약 내용 | 루펠 온라인 코칭</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  .pair{display:grid;gap:var(--spacing-xl);margin-bottom:var(--spacing-xxl)}
+  .pair h2.cap{font-size:18px;margin-bottom:var(--spacing-s);text-align:center}
+  @media (min-width:860px){ .pair{grid-template-columns:repeat(2,minmax(0,360px));justify-content:center} }
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<main id="main" role="main" class="wrap">
+  <div class="screen-title">
+    <p class="k">K4 · KAKAOTALK CARD · PAPER</p>
+    <h1>계약 내용 한 장</h1>
+    <p class="muted">결제 확인 즉시 보내는 "무엇을 샀는지" 한 장. 딸린 카드 K6 장부 근거 한 장(환불·해지 때)도 같은 틀.</p>
+  </div>
+
+  <div class="pair">
+    <div>
+      <h2 class="cap">K4 계약 내용</h2>
+      <article class="kcard paper" aria-labelledby="k4-h">
+        <div class="paper-head"><img src="assets/logo.png" alt="RUPPELL ONLINE COACHING" width="145" height="21" style="height:16px;width:auto"><h3 id="k4-h" style="font-size:16px;color:var(--color-text-primary)">계약 내용</h3></div>
+        <p class="meta">손님 번호 <b class="c-no">R-0007</b> · 결제 확인 2026-12-○○ <span class="example">예시</span></p>
+        <dl class="rows">
+          <div><dt>상품</dt><dd id="k4-product">3건 묶음</dd></div>
+          <div><dt>낸 값</dt><dd id="k4-price">45,000원</dd></div>
+          <div><dt id="k4-count-l">건수</dt><dd id="k4-count">3건</dd></div>
+          <div><dt>쓸 기간</dt><dd id="k4-period">2026-12-○○ ~ 2027-01-○○</dd></div>
+          <div><dt>환불 기준</dt><dd><tbd-chip n="7"></tbd-chip></dd></div>
+          <div><dt>결제 취소</dt><dd>기간과 방법 <tbd-chip n="7"></tbd-chip> <small>확인 필요</small></dd></div>
+          <div><dt>결제 수단</dt><dd><tbd-chip n="5"></tbd-chip></dd></div>
+          <div><dt>사업자 연락처</dt><dd>010-7485-8084 <small>사업자 정보 6가지 <span class="match" style="margin:0">맞출 것</span></small></dd></div>
+        </dl>
+        <p class="fam" id="k4-ledger-line">남은 건수는 코치 장부 합계로 셉니다.</p>
+        <p class="fam">그만두실 때는 카톡 한 마디면 됩니다.</p>
+        <p class="next">다음 할 일: 이제 영상을 보내셔도 됩니다. 준비 한 장 카드 ①대로 찍어 주세요.</p>
+        <p class="sign">HEAD COACH J.LEE · 이지호 헤드 코치</p>
+      </article>
+      <details class="alt-text"><summary>같은 내용 글 (대체 글)</summary><p id="k4-alt"></p></details>
+      <p class="muted" style="max-width:360px;margin:8px auto 0">메일로도 보낼지 <tbd-chip n="9"></tbd-chip> · <a href="04-준비한장.html">준비 한 장 카드 ① 보기</a></p>
+    </div>
+
+    <div>
+      <h2 class="cap">K6 장부 근거 (환불·해지)</h2>
+      <article class="kcard paper" aria-labelledby="k6-h">
+        <div class="paper-head"><img src="assets/logo.png" alt="RUPPELL ONLINE COACHING" width="145" height="21" style="height:16px;width:auto"><h3 id="k6-h" style="font-size:16px;color:var(--color-text-primary)">장부 그대로</h3></div>
+        <p class="meta">손님 번호 <b class="c-no">R-0007</b> <span class="example">예시</span></p>
+        <dl class="rows">
+          <div><dt>결제일</dt><dd>2026-12-○○</dd></div>
+          <div><dt>상품 · 낸 값</dt><dd id="k6-product">3건 묶음 · 45,000원</dd></div>
+          <div><dt>쓴 건수</dt><dd id="k6-used">1건 <small>(카드 번호 C-0012)</small></dd></div>
+          <div><dt>남은 건수</dt><dd id="k6-remain">2건</dd></div>
+          <div><dt>돌려드릴 금액</dt><dd><tbd-chip n="7"></tbd-chip></dd></div>
+          <div><dt>돌려드릴 날·길</dt><dd><tbd-chip n="5"></tbd-chip></dd></div>
+        </dl>
+        <p class="fam">남은 몫을 돌려드리는 쪽으로 먼저 안내드립니다. 숫자는 코치 장부(건수 장부 탭) 합계와 같습니다.</p>
+        <p class="next">다음 할 일: 금액과 날을 안내드립니다.</p>
+        <p class="sign">HEAD COACH J.LEE · 문의 010-7485-8084</p>
+      </article>
+      <details class="alt-text"><summary>같은 내용 글 (대체 글)</summary><p id="k6-alt"></p></details>
+      <p class="muted" style="max-width:360px;margin:8px auto 0"><a href="09-건수장부탭.html">장부 탭에서 같은 숫자 보기</a></p>
+    </div>
+  </div>
+</main>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var c = RP.getCustomer(), p = RP.product(c.productId), L = RP.ledger(c), $ = function (id) { return document.getElementById(id); };
+  Array.prototype.forEach.call(document.querySelectorAll(".c-no"), function (e) { e.textContent = c.no; });
+  $("k4-product").textContent = p.name;
+  $("k4-price").textContent = RP.won(p.price);
+  var daily = p.id === "daily";
+  $("k4-count-l").textContent = daily ? "기간" : "건수";
+  $("k4-count").textContent = daily ? "시작일 2026-12-○○ ~ 끝날 2027-01-○○" : p.count + "건";
+  $("k4-period").innerHTML = p.id === "three" || daily ? "2026-12-○○ ~ 2027-01-○○" : p.id === "five" ? "2026-12-○○ ~ 2027-02-○○" : '<span class="tbd">[대표 확인 필요]</span>';
+  $("k4-ledger-line").textContent = daily ? "기간권은 시작일·끝날로 셉니다." : "남은 건수는 코치 장부 합계로 셉니다.";
+  $("k6-product").textContent = p.name + " · " + RP.won(p.price);
+  if (daily) { $("k6-used").innerHTML = "기간권 <small>(카드 번호 " + c.card + ")</small>"; $("k6-remain").textContent = L.remainText; }
+  else { $("k6-used").innerHTML = L.used + "건 <small>(카드 번호 " + RP.esc(c.card) + ")</small>"; $("k6-remain").textContent = L.remainText; }
+  $("k4-alt").textContent = "계약 내용. 손님 번호 " + c.no + ". 상품 " + p.name + ", 낸 값 " + RP.won(p.price) + ", " + $("k4-count-l").textContent + " " + $("k4-count").textContent +
+    ". 환불 기준·결제 취소·결제 수단은 정해지면 먼저 알려 드립니다. " + $("k4-ledger-line").textContent + " 그만두실 때는 카톡 한 마디면 됩니다. 이제 영상을 보내셔도 됩니다.";
+  $("k6-alt").textContent = "장부 그대로. 손님 번호 " + c.no + ". " + $("k6-product").textContent + ". 쓴 건수 " + $("k6-used").textContent + ". 남은 건수 " + L.remainText + ". 돌려드릴 금액과 날은 정해지면 안내드립니다.";
+});
+</script>
+</body>
+</html>

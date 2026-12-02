@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목차 | 루펠 온라인 코칭 프로토타입</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  .hero-toc{padding:var(--spacing-xxl) 0 var(--spacing-l);background:url(assets/eagle-cloud.jpg) center/cover no-repeat;position:relative}
+  .hero-toc::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,13,.55),rgba(5,7,13,.95))}
+  .hero-toc .wrap{position:relative}
+  .hero-toc img.logo{height:28px;width:auto;margin-bottom:var(--spacing-l)}
+  .group{margin-top:var(--spacing-xl)}
+  .group h2{font-size:22px;margin-bottom:var(--spacing-m)}
+  .toc{display:grid;gap:var(--spacing-s)}
+  .toc a{display:flex;gap:12px;align-items:center;min-height:56px;padding:10px 16px;background:var(--color-bg-card);border:1px solid var(--color-line-2);border-radius:var(--radius-card);text-decoration:none;color:var(--color-text-primary);font-weight:700}
+  .toc a:hover{border-color:var(--color-secondary)}
+  .toc .code{font-family:var(--font-en);font-style:italic;font-weight:800;color:var(--color-secondary);min-width:2.4em}
+  .toc .f{margin-left:auto;font-size:13px;color:var(--color-text-secondary);font-weight:400}
+  .notes li{margin-top:6px;padding-left:1em;text-indent:-1em}
+  .notes li::before{content:"· "}
+  @media (min-width:860px){ .toc{grid-template-columns:1fr 1fr} }
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<header class="hero-toc">
+  <div class="wrap">
+    <img class="logo" src="assets/logo.png" alt="RUPPELL BMX TEAM" width="193" height="28">
+    <p class="k">RUPPELL ONLINE COACHING · PROTOTYPE</p>
+    <h1 style="font-size:clamp(28px,5vw,48px)">눌러 보는 시험 화면 목차</h1>
+    <p class="lead">화면 설계서(uiux.md)의 뼈대를 그대로 옮긴 시험 화면입니다. 이름·번호·날짜는 모두 예시입니다.</p>
+  </div>
+</header>
+<main id="main" role="main" class="wrap">
+  <div id="toc-groups"></div>
+
+  <section class="group" aria-labelledby="note-h">
+    <h2 id="note-h">보는 법</h2>
+    <ul class="notes muted">
+      <li><span class="tbd">[미정 n]</span> 노랑 점선 = 대표 결정 대기. 값을 채우지 않음</li>
+      <li><span class="match" style="margin:0">맞출 것</span> = 지금 사이트에 없고 대표 확인 뒤 사이트에 더할 것</li>
+      <li>가격은 사이트 값 그대로 (비시즌 특가). 후기·손님 사진·지어낸 숫자 없음</li>
+      <li>신청서에 적은 값은 이 브라우저에만 저장되고, 카드·시트 화면에 그대로 이어짐</li>
+      <li>앱 단계 화면(A1 ~ A4)은 이번 범위가 아니라 만들지 않음</li>
+    </ul>
+    <p style="margin-top:var(--spacing-m)"><button type="button" class="btn-line" id="reset">예시 손님으로 되돌리기</button>
+      <span id="reset-msg" class="muted" role="status" aria-live="polite"></span></p>
+  </section>
+</main>
+<app-footer></app-footer>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var box = document.getElementById("toc-groups"), groups = {};
+  RP.SCREENS.slice(1).forEach(function (s) { (groups[s.group] = groups[s.group] || []).push(s); });
+  Object.keys(groups).forEach(function (g, gi) {
+    var sec = document.createElement("section"); sec.className = "group"; sec.setAttribute("aria-labelledby", "g" + gi);
+    sec.innerHTML = '<h2 id="g' + gi + '">' + RP.esc(g) + '</h2><ul class="toc">' + groups[g].map(function (s) {
+      return '<li><a href="' + s.file + '"><span class="code">' + s.code + "</span><span>" + RP.esc(s.name) + '</span><span class="f">' + s.file.slice(0, 2) + "</span></a></li>";
+    }).join("") + "</ul>";
+    box.appendChild(sec);
+  });
+  document.getElementById("reset").addEventListener("click", function () {
+    RP.resetDemo();
+    document.getElementById("reset-msg").textContent = " 예시 손님(김루펠 · 3건 묶음)으로 되돌렸습니다.";
+  });
+});
+</script>
+</body>
+</html>

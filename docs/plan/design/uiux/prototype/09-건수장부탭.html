@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2 건수 장부 탭 | 루펠 코치 시트</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;800;900&family=Saira:ital,wght@0,700;1,700;1,800;1,900&display=swap">
+<link rel="stylesheet" href="common.css">
+<style>
+  tfoot td{font-weight:900;background:#dfe7f3}
+</style>
+</head>
+<body>
+<proto-bar></proto-bar>
+<main id="main" role="main" class="wrap" style="padding-bottom:var(--spacing-xxl)">
+  <div class="screen-title">
+    <p class="k">G2 · COACH GOOGLE SHEET</p>
+    <h1>코치 시트 · 건수 장부 탭</h1>
+    <p class="muted">지난 줄은 범위 보호. 고칠 때는 "고침" 줄을 새로 쌓음. 맨 아래 손님별 합계 = 남은 건수.</p>
+  </div>
+  <nav class="gtabs" aria-label="시트 탭">
+    <a href="08-신청탭.html">G1 신청</a><a href="09-건수장부탭.html" aria-current="page">G2 건수 장부</a><a href="10-동의탭.html">G3 동의</a><a href="11-지표탭.html">G4 지표</a>
+  </nav>
+  <div class="sheet-wrap" role="region" aria-label="건수 장부 표, 옆으로 밀어 보기" tabindex="0">
+    <table class="sheet">
+      <caption class="sr-only">건수 장부 탭</caption>
+      <thead><tr>
+        <th scope="col">줄 번호</th><th scope="col">날짜</th><th scope="col">손님 번호</th><th scope="col">종류 ▼</th><th scope="col">건수</th>
+        <th scope="col">까닭</th><th scope="col">카드 번호</th><th scope="col">영상 이름</th><th scope="col">시작일</th><th scope="col">끝날</th>
+        <th scope="col">요청일</th><th scope="col">돌려준 날</th>
+      </tr></thead>
+      <tbody id="g2-body"></tbody>
+      <tfoot><tr><td colspan="3" id="g2-sum-who">R-0007 합계</td><td>남은 건수</td><td id="g2-sum">2</td><td colspan="7" id="g2-sum-note">결제 +3, 쓴 1</td></tr></tfoot>
+    </table>
+  </div>
+  <p class="gnote">종류 ▼ = 결제 / -1 / 환불 / 고침. 값은 모두 예시. 날짜 ○○ = 정하지 않은 예시 날짜.</p>
+  <p class="gnote">이 합계는 손님 카드 <a href="06-계약내용.html">K6 장부 근거</a> · <a href="07-답장카드.html#k5">K5 한 장 정리</a>의 남은 건수와 같아야 함.</p>
+</main>
+<script src="common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var c = RP.getCustomer(), L = RP.ledger(c), body = document.getElementById("g2-body");
+  L.rows.forEach(function (r) {
+    var tr = document.createElement("tr");
+    tr.innerHTML = '<td class="lock">' + r.no + "</td><td>" + r.date + "</td><td>" + c.no + "</td><td>" + r.kind + "</td><td>" + r.amount + "</td><td>" + RP.esc(r.why) +
+      "</td><td>" + (r.card || "") + "</td><td>" + (r.video || "") + "</td><td>" + (r.start || "") + "</td><td>" + (r.end || "") + "</td><td></td><td></td>";
+    body.appendChild(tr);
+  });
+  document.getElementById("g2-sum-who").textContent = c.no + " 합계";
+  if (L.type === "기간권") {
+    document.getElementById("g2-sum").previousElementSibling.textContent = "기간권";
+    document.getElementById("g2-sum").textContent = L.remainText;
+    document.getElementById("g2-sum-note").textContent = "기간권은 시작일·끝날로 셈";
+  } else {
+    document.getElementById("g2-sum").textContent = L.remain;
+    document.getElementById("g2-sum-note").textContent = "결제 +" + RP.product(c.productId).count + ", 쓴 " + L.used + " → 남은 " + L.remainText;
+  }
+});
+</script>
+</body>
+</html>
