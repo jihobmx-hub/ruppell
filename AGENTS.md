@@ -333,4 +333,4 @@ status
 - create: Done
 ### plan
 - 진행 모드: 단계별 승인
-- 마지막 완료 Phase/Step: Phase 5/Step 2 (PRD 초안·검토 4명·반영 완료, 2026-12-02). 다음: Phase 5/Step 3 유저스토리
+- 마지막 완료 Phase/Step: Phase 5/Step 3 (유저스토리 초안·검토 4명·반영 완료, 63개, 2026-12-02). 다음: Phase 5/Step 4 UI/UX 설계
